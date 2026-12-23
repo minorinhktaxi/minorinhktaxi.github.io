@@ -663,7 +663,7 @@ body.taxi-on:not(.inspecting) #hud .route{right:auto;max-width:48px}
 <link rel="preload" as="image" href="./assets/22188c325c031efc.webp">
 <link rel="preload" as="image" href="./assets/76e997d8e8f938d1.webp">
 <link rel="preload" as="image" href="./assets/0dbe5f22a904bbcc.webp">
-<link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HK Taxi"><link rel="apple-touch-icon" href="./icon.png"><style>:root{--visibleHeight:100vh;--visibleHeight:100dvh;--visibleTop:0px}
+<link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HK Taxi"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><style>:root{--visibleHeight:100vh;--visibleHeight:100dvh;--visibleTop:0px}
 .playingTaxi,.playingTaxi body{overflow:hidden}
 .playingTaxi main{display:none}
 #taxiSession{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#09151e}
@@ -1105,7 +1105,7 @@ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(68px
  <button class="icon" id="cam" aria-label="轉視角"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
  <button class="icon" id="hold" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:4"/></svg></button></div></div>
  <div id="warn" role="status" hidden></div>
- <div id="foot"><button id="wheel" aria-label="軚盤，左右轉"><svg class="rim" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51"/><path d="M12 56h32M76 56h32M60 78v30"/><path class="hub" d="M43 49q17-9 34 0l3 19q-7 13-20 13T40 68Z"/><path class="top" d="M54 9.4a51 51 0 0 1 12 0"/></svg><svg class="lever" viewBox="0 0 120 48" aria-hidden="true"><path d="M27 14 17 24l10 10M93 14l10 10-10 10"/></svg><i id="needle"></i></button>
+ <div id="foot"><button id="wheel" aria-label="左右轉向，可左右拉動"><svg class="lever" viewBox="0 0 120 48" aria-hidden="true"><path d="M27 14 17 24l10 10M93 14l10 10-10 10"/></svg><i id="needle"></i></button>
  <div><div id="gearRow"><div class="speedbox"><b id="kph">0</b><small>km/h</small></div><div id="mode" role="group" aria-label="停定後揀波，鍵盤撳 R 切換">
   <button id="gearD" aria-pressed="true"><b>D</b> 前進</button>
   <button id="gearR" aria-pressed="false"><b>R</b> 倒車</button>
@@ -1118,7 +1118,7 @@ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(68px
  <div class="row"><button id="pick">揀隧道</button><button id="phoneDispatch" hidden>附近接單</button><button id="tryAgain">重新起步</button></div>
  <div id="driveQuality" role="group" aria-label="畫質">
  <span>畫質</span><button data-quality="eco">流暢</button><button data-quality="auto">自動</button><button data-quality="high">高清</button></div>
- <div class="row"><button id="steerMode">轉向：軚盤</button><button id="noise">開聲</button><button id="feedback">回報位置</button></div>
+ <div class="row"><button id="noise">開聲</button><button id="feedback">回報位置</button></div>
  </div></div>
  <div class="mbSheet" id="reportSheet" hidden>
  <div class="panel">
@@ -1135,7 +1135,7 @@ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(68px
 </div>
 <style>
 /* Phone UI. Night-dash ink, taxi yellow for the one main action, small radii, flat fills. */
-:root{--panel:#0f1c26f0;--line:#ffffff24;--txt2:#c3d0d8;--txt3:#93a5b1;--wheelSize:clamp(112px,calc(var(--visibleHeight)*.4),168px)}
+:root{--panel:#0f1c26f0;--line:#ffffff24;--txt2:#c3d0d8;--txt3:#93a5b1;--steerH:clamp(74px,21vh,103px)}
 #mk button,#mk input,#mk textarea,#mk select,#mk a{border-radius:8px;font-weight:500}
 #mk .yellow,#mk h1,#mk h2,#mk #name,#mk .speedbox b,#mk #mode button b{font-weight:700}
 #mk .panel,#mk #phoneGarage,#screenTip{border-radius:12px;box-shadow:none}
@@ -1148,18 +1148,10 @@ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(68px
 #mk #driveTools .icon,#mk #top #driveTools .icon{width:48px;height:44px;border:0;border-radius:0;background:none;box-shadow:none}
 #mk #driveTools .icon+.icon{border-left:1px solid var(--line)}
 #mk #warn{color:#fff;font-weight:500}
-/* steering wheel */
-#mk #wheel{width:var(--wheelSize);height:var(--wheelSize);border:0;border-radius:50%;background:#0f1c2680;box-shadow:none;padding:0;overflow:visible}
-#mk #wheel:before{display:none}
-#mk #wheel .rim{width:100%;height:100%;fill:none;stroke:#eef2f3;stroke-width:13;stroke-linecap:butt;transform:rotate(var(--turn,0deg));transition:transform .14s ease-out;pointer-events:none}
-#mk #wheel.held .rim{transition:none}
-#mk #wheel .rim .hub{fill:#eef2f3;stroke:none}
-#mk #wheel .rim .top{stroke:var(--sun)}
-#mk #wheel .lever,#mk #wheel #needle{display:none}
-.steer-lever #mk #wheel{width:clamp(166px,24vw,234px);height:clamp(74px,21vh,103px);border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.steer-lever #mk #wheel .rim{display:none}
-.steer-lever #mk #wheel .lever{display:block;width:100%;height:60%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.steer-lever #mk #wheel #needle{display:block;box-shadow:none}
+/* steering: the original left/right control */
+#mk #wheel{width:clamp(166px,24vw,234px);height:var(--steerH);border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:none}
+#mk #wheel .lever{width:100%;height:60%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#mk #wheel #needle{box-shadow:none}
 /* pedals, gear and speed */
 #mk .pedal{border-radius:12px;border:1px solid var(--line);background:var(--panel);box-shadow:none;font-weight:700}
 #mk #gas{background:var(--sun);border-color:transparent}
@@ -1181,7 +1173,7 @@ body.taxi-phone:has(#districtMap:not([hidden])) :is(#taxiDispatch,#taxiTarget,#t
 body.taxi-phone #districtMap{z-index:120;position:fixed}
 body.taxi-phone #roadPlan{touch-action:none}
 /* trip panel */
-body.taxi-phone #taxiDispatch{border-radius:12px;background:var(--panel);border-color:var(--line);box-shadow:none;max-height:calc(var(--visibleHeight) - var(--safeT) - var(--safeB) - var(--wheelSize) - 8px)}
+body.taxi-phone #taxiDispatch{border-radius:12px;background:var(--panel);border-color:var(--line);box-shadow:none;max-height:calc(var(--visibleHeight) - var(--safeT) - var(--safeB) - var(--steerH) - 8px)}
 #taxiDispatch .td-head{min-height:36px;border:0;padding:4px 4px 0 14px}
 #tdPhase{font-size:13px;letter-spacing:0;font-weight:500;color:var(--txt2)}
 #tdBadge{font-size:13px;font-weight:500}
@@ -1197,15 +1189,15 @@ body.taxi-phone #taxiDispatch{border-radius:12px;background:var(--panel);border-
 #taxiTarget>div{border-radius:6px;box-shadow:none;font-weight:700}
 #tdMapTitle{font-size:13px;letter-spacing:0;font-weight:500}
 @media(orientation:portrait){
- :root{--wheelSize:clamp(112px,38vw,156px)}
+ :root{--steerH:82px}
+ #mk #wheel{width:39vw}
  #mk #foot>div{width:clamp(160px,46vw,220px)}
  #mk #gearRow .speedbox{flex-direction:column;gap:0;height:44px;width:52px}
  #mk #mode button{padding:0 4px;gap:2px}
  body.taxi-phone.taxi-dash #taxiRadar:not([hidden]),body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(92px,30vw,132px);left:auto;right:var(--safeR);top:calc(var(--safeT) + 52px);bottom:auto}
- body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){left:var(--safeL);right:auto;top:auto;bottom:calc(var(--safeB) + var(--wheelSize) + 14px)}
+ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){left:var(--safeL);right:auto;top:auto;bottom:calc(var(--safeB) + var(--steerH) + 14px)}
 }
 @media(orientation:landscape) and (max-width:600px){#mk #gearRow .speedbox{height:44px}}
-@media(prefers-reduced-motion:reduce){#mk #wheel .rim{transition:none}}
 /* one yellow everywhere; start screen buttons match */
 body{--td-color:#ffda54}
 #mk #begin .badge button,#mk #begin .badge button[data-screen]{color:#fff;border-radius:8px;min-height:44px;border:1px solid var(--line);background:var(--panel);font-size:15px;font-weight:500}
@@ -1672,16 +1664,32 @@ https://assets.publishing.service.gov.uk/media/5eb2bdf186650c279a4c1ca8/traffic-
 
 
 
-<script defer src="./assets/2c9665123ef4be3f.js"></script>
+<script defer src="./assets/6073eb5eaa8af9c4.js"></script>
+<style>
+#screenTip{border-radius:12px;background:#0f1c26;border-color:#ffffff24}
+#screenTip b{color:#fff;font-weight:700}
+#screenTip ol{list-style:none;counter-reset:s;margin:12px 0;padding:0;display:grid;gap:8px}
+#screenTip li{counter-increment:s;display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:8px;background:#1f303c;line-height:1.4}
+#screenTip li::before{content:counter(s);flex:none;width:16px;text-align:center;font-weight:700;color:#ffda54}
+#screenTip li svg{width:20px;height:20px;margin:0 4px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#screenTip .fsNote{font-size:14px;color:#b9c6d0}
+#screenTip button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-height:420px){#screenTip{width:min(560px,90vw)}#screenTip ol{gap:6px;margin:8px 0}#screenTip li{min-height:40px;padding:4px 12px}#screenTip p{margin:4px 0}#screenTip .fsNote{font-size:13px}}
+</style>
 <dialog id="screenTip" aria-labelledby="fsTitle">
- <h2 id="fsTitle">點樣用全螢幕玩？</h2>
  <div class="fsApple">
-  <p>喺 IG 或 Threads 入嚟？撳「⋯」睇吓有冇得用 Safari 開啟。</p>
-  <p>喺 Safari 撳網址左邊嘅<b>頁面選單</b>，揀<b>隱藏工具列</b>。</p>
-  <p>想下次直接全螢幕開？撳<b>分享 → 加至主畫面</b>，開啟「開啟為網頁 App」，撳「加入」，再由主畫面圖示入遊戲。</p>
+  <h2 id="fsTitle">加至主畫面，全螢幕玩</h2>
+  <p>好似 App 咁由圖示開，冇咗上下嘅 Safari 工具列。</p>
+  <p class="fsInApp"><b>而家喺 App 內置瀏覽器。</b>先撳「⋯」，揀用 Safari 開啟，再跟住做。</p>
+  <ol>
+   <li><span>撳 Safari 嘅<b>分享</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M8 10H5v11h14V10h-3"/></svg>，見唔到就先撳「⋯」</span></li>
+   <li><span>揀<b>加至主畫面</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>，再撳<b>加入</b></span></li>
+   <li><span>返主畫面，撳 <b>HK Taxi</b> 圖示開始</span></li>
+  </ol>
+  <p class="fsNote">如果見到「開啟為網頁 App」，記得開住佢。</p>
  </div>
  <p class="fsOther">呢個視窗未能進入全螢幕。可以用瀏覽器嘅全螢幕選項，或者直接喺 Safari 或 Chrome 開遊戲。</p>
  <form method="dialog"><button>知道喇</button></form>
 </dialog>
-<script>(()=>{const c=document.documentElement,u=window.frameElement?.id==="taxiSession",n=u?parent.document:document,a=n.documentElement,v=()=>navigator.standalone===!0||matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches,i=()=>!!(n.fullscreenElement||n.webkitFullscreenElement),f=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,x=f||/Android|Mobile/i.test(navigator.userAgent),l=document.querySelector("main nav")?.closest("main"),m=a.requestFullscreen||a.webkitRequestFullscreen,y=()=>m&&(a.requestFullscreen?n.fullscreenEnabled:n.webkitFullscreenEnabled)!==!1;let d=u,h=!1;if(!l&&document.referrer){const e=new URL(document.referrer);e.origin===location.origin&&["/","/index.html"].includes(e.pathname)&&(d=!0)}const r=window.visualViewport;let g=!1;function w(){g=!1;const e=r&&r.scale<1.05?Math.round(r.height):innerHeight;c.style.setProperty("--visibleHeight",e+"px"),c.style.setProperty("--visibleTop",(r&&r.scale<1.05?Math.round(r.offsetTop):0)+"px"),c.classList.toggle("shortView",e<=350&&innerWidth>e);for(const t of document.querySelectorAll("[data-screen]")){const o=i()?"退出全螢幕":"全螢幕";t.textContent!==o&&(t.textContent=o),t.hidden=v()&&!i()}}function s(){g||(g=!0,requestAnimationFrame(w))}for(const e of["resize","orientationchange","pageshow"])window.addEventListener(e,s);for(const e of["fullscreenchange","webkitfullscreenchange"])n.addEventListener(e,s);u&&window.addEventListener("pagehide",()=>{for(const e of["fullscreenchange","webkitfullscreenchange"])n.removeEventListener(e,s)}),r?.addEventListener("resize",s),r?.addEventListener("scroll",s);function b(){const e=document.getElementById("screenTip");e.querySelector(".fsApple").hidden=!f,e.querySelector(".fsOther").hidden=!!f,e.open||e.showModal()}async function p(){if(i())return!0;if(!y())return!1;try{const e=a.requestFullscreen?m.call(a,{navigationUI:"hide"}):m.call(a);if(!i()){const t=new Promise(o=>setTimeout(o,700));await(e?Promise.race([e,t]):t)}}catch{}return i()}async function E(){if(d=!0,i())try{await(n.exitFullscreen||n.webkitExitFullscreen).call(n)}catch{b()}else await p()||b();s()}async function L(e){if(!h){h=d=!0;try{if(!await p())return location.assign(e.href);const t=document.createElement("iframe");t.id="taxiSession",t.title="HK Taxi Simulator",t.allowFullscreen=!0,t.src=e.href,history.pushState({taxiSession:!0},"",e.href),l.inert=!0,c.classList.add("playingTaxi"),document.body.append(t),t.focus()}catch{location.assign(e.href)}finally{h=!1}}}if(l){if(u){parent.history.back();return}window.addEventListener("popstate",e=>{if(e.state?.taxiSession)return location.reload();document.getElementById("taxiSession")?.remove(),c.classList.remove("playingTaxi"),l.inert=!1,s()})}document.addEventListener("click",e=>{if(e.target.closest("[data-screen]")){E();return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(u&&e.target.closest("a.webHome")){e.preventDefault(),parent.history.back();return}const t=x&&!d&&!v()&&y(),o=l&&e.target.closest("nav a[href]");o&&(i()||t)&&o.origin===location.origin&&/\/(full|light)\.html$/.test(o.pathname)?(e.preventDefault(),L(o)):!l&&t&&e.target.closest('#go,#tdGo,#phoneTaxi,#modeTaxi,#hkPicker [data-do="go"]')&&(d=!0,p())},!0),w()})();
+<script>(()=>{const c=document.documentElement,u=window.frameElement?.id==="taxiSession",n=u?parent.document:document,a=n.documentElement,v=()=>navigator.standalone===!0||matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches,i=()=>!!(n.fullscreenElement||n.webkitFullscreenElement),f=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,x=f||/Android|Mobile/i.test(navigator.userAgent),l=document.querySelector("main nav")?.closest("main"),m=a.requestFullscreen||a.webkitRequestFullscreen,y=()=>m&&(a.requestFullscreen?n.fullscreenEnabled:n.webkitFullscreenEnabled)!==!1;let d=u,h=!1;if(!l&&document.referrer){const e=new URL(document.referrer);e.origin===location.origin&&["/","/index.html"].includes(e.pathname)&&(d=!0)}const r=window.visualViewport;let g=!1;function w(){g=!1;const e=r&&r.scale<1.05?Math.round(r.height):innerHeight;c.style.setProperty("--visibleHeight",e+"px"),c.style.setProperty("--visibleTop",(r&&r.scale<1.05?Math.round(r.offsetTop):0)+"px"),c.classList.toggle("shortView",e<=350&&innerWidth>e);for(const t of document.querySelectorAll("[data-screen]")){const o=i()?"退出全螢幕":f&&l?"加至主畫面":"全螢幕";t.textContent!==o&&(t.textContent=o),t.hidden=v()&&!i()}}function s(){g||(g=!0,requestAnimationFrame(w))}for(const e of["resize","orientationchange","pageshow"])window.addEventListener(e,s);for(const e of["fullscreenchange","webkitfullscreenchange"])n.addEventListener(e,s);u&&window.addEventListener("pagehide",()=>{for(const e of["fullscreenchange","webkitfullscreenchange"])n.removeEventListener(e,s)}),r?.addEventListener("resize",s),r?.addEventListener("scroll",s);function b(){const e=document.getElementById("screenTip");e.querySelector(".fsApple").hidden=!f,e.querySelector(".fsInApp").hidden=!/Instagram|Barcelona|FBA[NV]|Line\/|MicroMessenger|WhatsApp/i.test(navigator.userAgent),e.querySelector(".fsOther").hidden=!!f,e.open||e.showModal()}async function p(){if(i())return!0;if(!y())return!1;try{const e=a.requestFullscreen?m.call(a,{navigationUI:"hide"}):m.call(a);if(!i()){const t=new Promise(o=>setTimeout(o,700));await(e?Promise.race([e,t]):t)}}catch{}return i()}async function E(){if(d=!0,i())try{await(n.exitFullscreen||n.webkitExitFullscreen).call(n)}catch{b()}else await p()||b();s()}async function L(e){if(!h){h=d=!0;try{if(!await p())return location.assign(e.href);const t=document.createElement("iframe");t.id="taxiSession",t.title="HK Taxi Simulator",t.allowFullscreen=!0,t.src=e.href,history.pushState({taxiSession:!0},"",e.href),l.inert=!0,c.classList.add("playingTaxi"),document.body.append(t),t.focus()}catch{location.assign(e.href)}finally{h=!1}}}if(l){if(u){parent.history.back();return}window.addEventListener("popstate",e=>{if(e.state?.taxiSession)return location.reload();document.getElementById("taxiSession")?.remove(),c.classList.remove("playingTaxi"),l.inert=!1,s()})}document.addEventListener("click",e=>{if(e.target.closest("[data-screen]")){f&&l&&!i()?b():E();return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(u&&e.target.closest("a.webHome")){e.preventDefault(),parent.history.back();return}const t=x&&!d&&!v()&&y(),o=l&&e.target.closest("nav a[href]");o&&(i()||t)&&o.origin===location.origin&&/\/(full|light)\.html$/.test(o.pathname)?(e.preventDefault(),L(o)):!l&&t&&e.target.closest('#go,#tdGo,#phoneTaxi,#modeTaxi,#hkPicker [data-do="go"]')&&(d=!0,p())},!0),w();if(f&&l&&!u&&!v()){let e;try{e=localStorage.getItem("hk-taxi-install"),localStorage.setItem("hk-taxi-install","seen")}catch{e=1}e||b()}})();
 </script></body></html>
