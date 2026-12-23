@@ -1,0 +1,1 @@
+{"name":"HK Taxi Simulator","short_name":"HK Taxi","id":"./","scope":"./","start_url":"./","display":"standalone","display_override":["fullscreen","standalone"],"lang":"zh-HK","theme_color":"#09151e","background_color":"#09151e","icons":[{"src":"./icon.png","type":"image/png","sizes":"1080x1080"}]}
