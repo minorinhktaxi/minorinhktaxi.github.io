@@ -9,11 +9,11 @@
 <meta property="og:description" content="你識唔識出紅隧去銅鑼灣？打橫部手機，試吓自己揸。">
 <meta property="og:image" content="https://minorinhktaxi.github.io/taxi.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="./icon.png"><link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" href="./icon.png"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <title>HK Taxi Simulator｜港島的士試駕</title>
 <style>
 *{box-sizing:border-box}
-:root{font:16px/1.4 -apple-system,BlinkMacSystemFont,'PingFang HK','Microsoft JhengHei',sans-serif;color:#fff;background:#09151e;--gold:#ffda63}
+:root{font:16px/1.4 -apple-system,BlinkMacSystemFont,'PingFang HK','Microsoft JhengHei',sans-serif;color:#fff;background:#09151e;--gold:#ffda54}
 body{margin:0}
 main{min-height:100vh;min-height:100svh;min-height:100dvh;position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;width:100%;padding:calc(env(safe-area-inset-top) + clamp(18px,4vh,45px)) max(6vw,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + clamp(15px,3vh,32px)) max(6vw,env(safe-area-inset-left))}
 main:before,main:after{content:"";z-index:-1;position:absolute;inset:0}
@@ -25,18 +25,18 @@ header img{width:38px;height:38px;border-radius:50%}
 h1{margin:clamp(16px,2.7vh,26px) 0 0;font-size:clamp(24px,9.55vw,45px);font-weight:900;letter-spacing:-.045em;white-space:nowrap;line-height:1.15;text-shadow:0 2px 16px #07152180}
 h1:after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:1px;margin-left:.085em;background:var(--gold);transform:skew(-10deg)}
 p{margin:0}
-.subtitle{font-size:1.07rem;letter-spacing:.17em;font-weight:700;color:var(--gold);margin-top:7px;text-shadow:0 1px 6px #06101d}
+.subtitle{font-size:1.07rem;letter-spacing:0;font-weight:700;color:var(--gold);margin-top:7px;text-shadow:0 1px 6px #06101d}
 footer{align-self:end;margin-top:clamp(120px,21vh,300px)}
 nav{display:grid;gap:10px}
 a{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-nav a{border-radius:14px;display:flex;align-items:center;background:#192e3bf5;border:1px solid #ffffff36;padding:12px 18px;gap:14px;min-height:clamp(63px,8.55vh,88px);box-shadow:0 6px 18px #0002}
-nav a:first-child{background:var(--gold);color:#111f28;border-color:#ffe282}
+nav a{border-radius:10px;display:flex;align-items:center;background:#192e3bf5;border:1px solid #ffffff36;padding:12px 18px;gap:14px;min-height:clamp(63px,8.55vh,88px)}
+nav a:first-child{background:var(--gold);color:#111f28;border-color:transparent}
 nav a:hover{filter:brightness(1.08)}
 nav a:active{transform:scale(.985)}
 a:focus-visible{outline:3px solid white;outline-offset:4px}
 nav svg{width:30px;height:30px;flex:none;stroke-width:1.8;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
-b,small{display:block}b{font-size:1.17rem;font-weight:780}small{font-size:.87rem;color:#d5dfe6}nav a:first-child small{color:#443616}
-.size{margin-left:auto;white-space:nowrap;font-size:.86rem;font-weight:650;font-variant-numeric:tabular-nums}
+b,small{display:block}b{font-size:1.17rem;font-weight:700}small{font-size:.87rem;color:#d5dfe6}nav a:first-child small{color:#443616}
+nav svg.go{margin-left:auto;width:20px;height:20px;stroke-width:2}
 .tips{font-size:.91rem;display:flex;gap:7px;align-items:center;justify-content:center;margin:15px 0 11px;color:#f6f8f9;text-shadow:0 1px 5px #071829}
 .tips svg{width:22px;height:22px}
 .note{font-size:.8rem;color:#afbec9;text-align:center;margin-top:16px}
@@ -53,18 +53,18 @@ h1{font-size:clamp(33px,4.45vw,47px)}
 .tips,.note{justify-content:flex-start;text-align:left}
 }
 @media(min-aspect-ratio:4/5) and (max-height:595px){
-main{padding-block:10px}h1{font-size:clamp(25px,7.8vh,33px);margin:0}.subtitle{font-size:.87rem;letter-spacing:.04em;margin:0}section{margin:6px 0 0}.subtitle{display:none}header{font-size:.8rem;gap:6px}header img{width:25px;height:25px}
-footer{margin-top:0}.tips{margin:9px 0 8px;font-size:.85rem}.note{margin-top:9px;font-size:.76rem}nav{gap:7px}nav a{min-height:49px;padding:7px 14px;gap:12px;border-radius:11px}nav b{font-size:1.03rem}nav small{font-size:.82rem}nav svg{width:25px;height:25px}
+main{padding-block:10px}h1{font-size:clamp(25px,7.8vh,33px);margin:0}.subtitle{font-size:.87rem;margin:0}section{margin:6px 0 0}.subtitle{display:none}header{font-size:.8rem;gap:6px}header img{width:25px;height:25px}
+footer{margin-top:0}.tips{margin:9px 0 8px;font-size:.85rem}.note{margin-top:9px;font-size:.76rem}nav{gap:7px}nav a{min-height:49px;padding:7px 14px;gap:12px}nav b{font-size:1.03rem}nav small{font-size:.82rem}nav svg{width:25px;height:25px}
 }
 @media(max-aspect-ratio:4/5) and (max-height:740px){main:before{bottom:25%;background-position:50% 63%}main:after{background:linear-gradient(180deg,#020c14cb,#05121e64 21%,transparent 35%,transparent 45%,#09151eec 60%,#09151e 76%)}footer{margin-top:100px}nav a{padding:8px 13px;min-height:57px}nav{gap:8px}nav b{font-size:1.03rem}.note{margin-top:10px}.tips{margin-bottom:8px}header img{width:31px;height:31px}}
-@media(max-width:360px){nav a{gap:8px;padding-inline:10px}nav svg{width:24px}nav small{font-size:.79rem}.size{font-size:.78rem}}
+@media(max-width:360px){nav a{gap:8px;padding-inline:10px}nav svg{width:24px}nav small{font-size:.79rem}}
 @media(orientation:landscape) and (max-height:340px){main{padding-block:6px}.tips,.note{margin-top:5px}nav{gap:5px}}
 </style>
 <link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HK Taxi"><style>:root{--visibleHeight:100vh;--visibleHeight:100dvh;--visibleTop:0px}
 .playingTaxi,.playingTaxi body{overflow:hidden}
 .playingTaxi main{display:none}
 #taxiSession{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#09151e}
-button[data-screen],#mk button[data-screen],#screenTip button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;min-height:42px;border-radius:13px;border:1px solid #ffffff50;background:#0a1b27ed;color:#ffdf74;font:650 15px/1.2 -apple-system,'PingFang HK',sans-serif;letter-spacing:0;cursor:pointer;touch-action:manipulation;pointer-events:auto;white-space:nowrap}
+button[data-screen],#mk button[data-screen],#screenTip button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;min-height:44px;border-radius:8px;border:1px solid #ffffff24;background:#0f1c26f0;color:#fff;font:500 15px/1.2 -apple-system,'PingFang HK',sans-serif;letter-spacing:0;cursor:pointer;touch-action:manipulation;pointer-events:auto;white-space:nowrap}
 button[data-screen]::before{content:'';width:15px;height:15px;background:linear-gradient(currentColor 0 0) top left/6px 2px,linear-gradient(currentColor 0 0) top left/2px 6px,linear-gradient(currentColor 0 0) top right/6px 2px,linear-gradient(currentColor 0 0) top right/2px 6px,linear-gradient(currentColor 0 0) bottom left/6px 2px,linear-gradient(currentColor 0 0) bottom left/2px 6px,linear-gradient(currentColor 0 0) bottom right/6px 2px,linear-gradient(currentColor 0 0) bottom right/2px 6px;background-repeat:no-repeat}
 [data-screen][hidden],#mk button[data-screen][hidden],#screenTip [hidden]{display:none!important}
 main>[data-screen],#mk #splash [data-screen]{position:absolute;z-index:3;top:max(10px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
@@ -99,22 +99,38 @@ main>[data-screen],#mk #splash [data-screen]{position:absolute;z-index:3;top:max
 <span class="mobile">打橫手機，左手轉向，右手畀油</span><span class="desktop">WASD 駕駛，空白鍵煞車，R 轉波</span>
 </div>
 <nav aria-label="揀玩法">
-<a id="book" href="./full.html?v=7705deff307157d3#taxi-quick"><svg viewBox="0 0 28 28"><path d="M3 15l3-7h16l3 7v8H3zM3 15h22M6 23v2m16-2v2M7 19h2m10 0h2M10 8l1-4h6l1 4"/></svg><span><b>的士接單</b><small>跟導航接客，送到目的地</small></span><span class="size" aria-hidden="true">➜</span></a>
-<a id="quick" href="./light.html?v=726dd4e5fd730e29"><svg viewBox="0 0 28 28"><path d="M3 24V13a11 11 0 0 1 22 0v11h-4V13a7 7 0 0 0-14 0v11zM14 14v2m0 4v4"/></svg><span><b>隧道口出發</b><small>紅隧、西隧、東隧任揀</small></span><span class="size" aria-hidden="true">➜</span></a>
-<a id="free" href="./full.html?v=7705deff307157d3#map"><svg viewBox="0 0 28 28"><path d="M2.5 7l8-3.5 7 3.5 8-3.5V21l-8 3.5-7-3.5-8 3.5zM10.5 3.5V21m7-14v17.5"/></svg><span><b>自由駕駛</b><small>打開港島地圖，點選起點</small></span><span class="size" aria-hidden="true">➜</span></a>
+<a id="book" href="./full.html?v=774f8d7f14467d83#taxi-quick"><svg viewBox="0 0 28 28"><path d="M3 15l3-7h16l3 7v8H3zM3 15h22M6 23v2m16-2v2M7 19h2m10 0h2M10 8l1-4h6l1 4"/></svg><span><b>的士接單</b><small>跟導航接客，送到目的地</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+<a id="quick" href="./light.html?v=b573cc73e28c17a7"><svg viewBox="0 0 28 28"><path d="M3 24V13a11 11 0 0 1 22 0v11h-4V13a7 7 0 0 0-14 0v11zM14 14v2m0 4v4"/></svg><span><b>隧道口出發</b><small>紅隧、西隧、東隧任揀</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+<a id="free" href="./full.html?v=774f8d7f14467d83#map"><svg viewBox="0 0 28 28"><path d="M2.5 7l8-3.5 7 3.5 8-3.5V21l-8 3.5-7-3.5-8 3.5zM10.5 3.5V21m7-14v17.5"/></svg><span><b>自由駕駛</b><small>打開港島地圖，點選起點</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
 </nav>
 <p class="note">地圖沿途載入<span>·</span>唔會儲存進度<span>·</span>只供遊戲體驗</p>
 </footer>
 </main>
+<style>
+#screenTip{border-radius:12px;background:#0f1c26;border-color:#ffffff24}
+#screenTip b{color:#fff;font-weight:700}
+#screenTip ol{list-style:none;counter-reset:s;margin:12px 0;padding:0;display:grid;gap:8px}
+#screenTip li{counter-increment:s;display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:8px;background:#1f303c;line-height:1.4}
+#screenTip li::before{content:counter(s);flex:none;width:16px;text-align:center;font-weight:700;color:#ffda54}
+#screenTip li svg{width:20px;height:20px;margin:0 4px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#screenTip .fsNote{font-size:14px;color:#b9c6d0}
+#screenTip button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-height:420px){#screenTip{width:min(560px,90vw)}#screenTip ol{gap:6px;margin:8px 0}#screenTip li{min-height:40px;padding:4px 12px}#screenTip p{margin:4px 0}#screenTip .fsNote{font-size:13px}}
+</style>
 <dialog id="screenTip" aria-labelledby="fsTitle">
- <h2 id="fsTitle">點樣用全螢幕玩？</h2>
  <div class="fsApple">
-  <p>喺 IG 或 Threads 入嚟？撳「⋯」睇吓有冇得用 Safari 開啟。</p>
-  <p>喺 Safari 撳網址左邊嘅<b>頁面選單</b>，揀<b>隱藏工具列</b>。</p>
-  <p>想下次直接全螢幕開？撳<b>分享 → 加至主畫面</b>，開啟「開啟為網頁 App」，撳「加入」，再由主畫面圖示入遊戲。</p>
+  <h2 id="fsTitle">加至主畫面，全螢幕玩</h2>
+  <p>好似 App 咁由圖示開，冇咗上下嘅 Safari 工具列。</p>
+  <p class="fsInApp"><b>而家喺 App 內置瀏覽器。</b>先撳「⋯」，揀用 Safari 開啟，再跟住做。</p>
+  <ol>
+   <li><span>撳 Safari 嘅<b>分享</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M8 10H5v11h14V10h-3"/></svg>，見唔到就先撳「⋯」</span></li>
+   <li><span>揀<b>加至主畫面</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>，再撳<b>加入</b></span></li>
+   <li><span>返主畫面，撳 <b>HK Taxi</b> 圖示開始</span></li>
+  </ol>
+  <p class="fsNote">如果見到「開啟為網頁 App」，記得開住佢。</p>
  </div>
  <p class="fsOther">呢個視窗未能進入全螢幕。可以用瀏覽器嘅全螢幕選項，或者直接喺 Safari 或 Chrome 開遊戲。</p>
  <form method="dialog"><button>知道喇</button></form>
 </dialog>
-<script>(()=>{const c=document.documentElement,u=window.frameElement?.id==="taxiSession",n=u?parent.document:document,a=n.documentElement,v=()=>navigator.standalone===!0||matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches,i=()=>!!(n.fullscreenElement||n.webkitFullscreenElement),f=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,x=f||/Android|Mobile/i.test(navigator.userAgent),l=document.querySelector("main nav")?.closest("main"),m=a.requestFullscreen||a.webkitRequestFullscreen,y=()=>m&&(a.requestFullscreen?n.fullscreenEnabled:n.webkitFullscreenEnabled)!==!1;let d=u,h=!1;if(!l&&document.referrer){const e=new URL(document.referrer);e.origin===location.origin&&["/","/index.html"].includes(e.pathname)&&(d=!0)}const r=window.visualViewport;let g=!1;function w(){g=!1;const e=r&&r.scale<1.05?Math.round(r.height):innerHeight;c.style.setProperty("--visibleHeight",e+"px"),c.style.setProperty("--visibleTop",(r&&r.scale<1.05?Math.round(r.offsetTop):0)+"px"),c.classList.toggle("shortView",e<=350&&innerWidth>e);for(const t of document.querySelectorAll("[data-screen]")){const o=i()?"退出全螢幕":"全螢幕";t.textContent!==o&&(t.textContent=o),t.hidden=v()&&!i()}}function s(){g||(g=!0,requestAnimationFrame(w))}for(const e of["resize","orientationchange","pageshow"])window.addEventListener(e,s);for(const e of["fullscreenchange","webkitfullscreenchange"])n.addEventListener(e,s);u&&window.addEventListener("pagehide",()=>{for(const e of["fullscreenchange","webkitfullscreenchange"])n.removeEventListener(e,s)}),r?.addEventListener("resize",s),r?.addEventListener("scroll",s);function b(){const e=document.getElementById("screenTip");e.querySelector(".fsApple").hidden=!f,e.querySelector(".fsOther").hidden=!!f,e.open||e.showModal()}async function p(){if(i())return!0;if(!y())return!1;try{const e=a.requestFullscreen?m.call(a,{navigationUI:"hide"}):m.call(a);if(!i()){const t=new Promise(o=>setTimeout(o,700));await(e?Promise.race([e,t]):t)}}catch{}return i()}async function E(){if(d=!0,i())try{await(n.exitFullscreen||n.webkitExitFullscreen).call(n)}catch{b()}else await p()||b();s()}async function L(e){if(!h){h=d=!0;try{if(!await p())return location.assign(e.href);const t=document.createElement("iframe");t.id="taxiSession",t.title="HK Taxi Simulator",t.allowFullscreen=!0,t.src=e.href,history.pushState({taxiSession:!0},"",e.href),l.inert=!0,c.classList.add("playingTaxi"),document.body.append(t),t.focus()}catch{location.assign(e.href)}finally{h=!1}}}if(l){if(u){parent.history.back();return}window.addEventListener("popstate",e=>{if(e.state?.taxiSession)return location.reload();document.getElementById("taxiSession")?.remove(),c.classList.remove("playingTaxi"),l.inert=!1,s()})}document.addEventListener("click",e=>{if(e.target.closest("[data-screen]")){E();return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(u&&e.target.closest("a.webHome")){e.preventDefault(),parent.history.back();return}const t=x&&!d&&!v()&&y(),o=l&&e.target.closest("nav a[href]");o&&(i()||t)&&o.origin===location.origin&&/\/(full|light)\.html$/.test(o.pathname)?(e.preventDefault(),L(o)):!l&&t&&e.target.closest('#go,#tdGo,#phoneTaxi,#modeTaxi,#hkPicker [data-do="go"]')&&(d=!0,p())},!0),w()})();
+<script>(()=>{const c=document.documentElement,u=window.frameElement?.id==="taxiSession",n=u?parent.document:document,a=n.documentElement,v=()=>navigator.standalone===!0||matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches,i=()=>!!(n.fullscreenElement||n.webkitFullscreenElement),f=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,x=f||/Android|Mobile/i.test(navigator.userAgent),l=document.querySelector("main nav")?.closest("main"),m=a.requestFullscreen||a.webkitRequestFullscreen,y=()=>m&&(a.requestFullscreen?n.fullscreenEnabled:n.webkitFullscreenEnabled)!==!1;let d=u,h=!1;if(!l&&document.referrer){const e=new URL(document.referrer);e.origin===location.origin&&["/","/index.html"].includes(e.pathname)&&(d=!0)}const r=window.visualViewport;let g=!1;function w(){g=!1;const e=r&&r.scale<1.05?Math.round(r.height):innerHeight;c.style.setProperty("--visibleHeight",e+"px"),c.style.setProperty("--visibleTop",(r&&r.scale<1.05?Math.round(r.offsetTop):0)+"px"),c.classList.toggle("shortView",e<=350&&innerWidth>e);for(const t of document.querySelectorAll("[data-screen]")){const o=i()?"退出全螢幕":f&&l?"加至主畫面":"全螢幕";t.textContent!==o&&(t.textContent=o),t.hidden=v()&&!i()}}function s(){g||(g=!0,requestAnimationFrame(w))}for(const e of["resize","orientationchange","pageshow"])window.addEventListener(e,s);for(const e of["fullscreenchange","webkitfullscreenchange"])n.addEventListener(e,s);u&&window.addEventListener("pagehide",()=>{for(const e of["fullscreenchange","webkitfullscreenchange"])n.removeEventListener(e,s)}),r?.addEventListener("resize",s),r?.addEventListener("scroll",s);function b(){const e=document.getElementById("screenTip");e.querySelector(".fsApple").hidden=!f,e.querySelector(".fsInApp").hidden=!/Instagram|Barcelona|FBA[NV]|Line\/|MicroMessenger|WhatsApp/i.test(navigator.userAgent),e.querySelector(".fsOther").hidden=!!f,e.open||e.showModal()}async function p(){if(i())return!0;if(!y())return!1;try{const e=a.requestFullscreen?m.call(a,{navigationUI:"hide"}):m.call(a);if(!i()){const t=new Promise(o=>setTimeout(o,700));await(e?Promise.race([e,t]):t)}}catch{}return i()}async function E(){if(d=!0,i())try{await(n.exitFullscreen||n.webkitExitFullscreen).call(n)}catch{b()}else await p()||b();s()}async function L(e){if(!h){h=d=!0;try{if(!await p())return location.assign(e.href);const t=document.createElement("iframe");t.id="taxiSession",t.title="HK Taxi Simulator",t.allowFullscreen=!0,t.src=e.href,history.pushState({taxiSession:!0},"",e.href),l.inert=!0,c.classList.add("playingTaxi"),document.body.append(t),t.focus()}catch{location.assign(e.href)}finally{h=!1}}}if(l){if(u){parent.history.back();return}window.addEventListener("popstate",e=>{if(e.state?.taxiSession)return location.reload();document.getElementById("taxiSession")?.remove(),c.classList.remove("playingTaxi"),l.inert=!1,s()})}document.addEventListener("click",e=>{if(e.target.closest("[data-screen]")){f&&l&&!i()?b():E();return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(u&&e.target.closest("a.webHome")){e.preventDefault(),parent.history.back();return}const t=x&&!d&&!v()&&y(),o=l&&e.target.closest("nav a[href]");o&&(i()||t)&&o.origin===location.origin&&/\/(full|light)\.html$/.test(o.pathname)?(e.preventDefault(),L(o)):!l&&t&&e.target.closest('#go,#tdGo,#phoneTaxi,#modeTaxi,#hkPicker [data-do="go"]')&&(d=!0,p())},!0),w();if(f&&l&&!u&&!v()){let e;try{e=localStorage.getItem("hk-taxi-install"),localStorage.setItem("hk-taxi-install","seen")}catch{e=1}e||b()}})();
 </script></body></html>
