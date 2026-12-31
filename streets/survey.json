@@ -1,0 +1,848 @@
+{
+ "attribution": "Government of the Hong Kong SAR, Lands Department and CSDI Portal. Copyright and all intellectual property rights reserved by the Government and relevant organisations.",
+ "terms": "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC",
+ "models": {
+  "B367981548502063A0": {
+   "sheet": "11-SW-15B",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-15B.zip",
+   "tile": "291376b3c957d1ee9962",
+   "slots": [
+    {
+     "slot": 17,
+     "source": "B367981548502063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 896,
+     "mae32": 1.588,
+     "sourceSHA256": "9ce4e51d2f7d34ebd1f8d41191a58d603b1336725b07df347fcea8dfa85d3b61",
+     "file": "291376b3c957d1ee9962-17-896.webp",
+     "sha256": "6eccb27f93a75e24b246a5237ed9271d6a39b98f140df1258a74513663134dce",
+     "bytes": 92548
+    },
+    {
+     "slot": 18,
+     "source": "B367981548502063A0_002.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 896,
+     "mae32": 1.423,
+     "sourceSHA256": "ac947deac7b024f3de54532f74cf585db82579811662b28426061de8f57a3bf4",
+     "file": "291376b3c957d1ee9962-18-896.webp",
+     "sha256": "d1b0eb763c6d5a54c45f3894b84713600a8c5169ce33788a0b2504d4882d6620",
+     "bytes": 65772
+    },
+    {
+     "slot": 19,
+     "source": "B367981548502063A0_003.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1280,
+     "mae32": 1.781,
+     "sourceSHA256": "b0cb37342a0065b31e7e663572f2b9c318c866c7d53769df5360b294f0a4cede",
+     "file": "291376b3c957d1ee9962-19-1280.webp",
+     "sha256": "776bfcd5a763b1e211fe14e3f14c1877612e184e1dd4d81762c55498aa1d7f56",
+     "bytes": 164392
+    },
+    {
+     "slot": 20,
+     "source": "B367981548502063A0_004.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1536,
+     "mae32": 1.905,
+     "sourceSHA256": "fc1d39c049a72fb4375b98990e68f5117632a456d85d66df3dc20ac3086a7779",
+     "file": "291376b3c957d1ee9962-20-1536.webp",
+     "sha256": "4df27e25052fb62eb50d21593335f1d9d871578aab5a44c83b990e31fbb43cf7",
+     "bytes": 202970
+    },
+    {
+     "slot": 21,
+     "source": "B367981548502063A0_005.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1152,
+     "mae32": 1.423,
+     "sourceSHA256": "e6c76f38267daba8c864326a0c6aef27cf1bbc6f5a8fb74648de3c2d01002c9b",
+     "file": "291376b3c957d1ee9962-21-1152.webp",
+     "sha256": "a11c26b8ca3347e91793798ee01de39704be66907d407aafbbcae63ef924cd63",
+     "bytes": 188266
+    }
+   ]
+  },
+  "B367451548401063A0": {
+   "sheet": "11-SW-15A",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-15A.zip",
+   "tile": "c37a11ad432456216fcf",
+   "slots": [
+    {
+     "slot": 7,
+     "source": "B367451548401063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.926,
+     "sourceSHA256": "dc9abfa4e964fd350b2a40c79d86265d2bc7f53c6806f3236dd28a9733201557",
+     "file": "c37a11ad432456216fcf-7-768.webp",
+     "sha256": "e49d3cb178bd525d738ab3e84f696e8152ffceec68b7098c89b087039039e876",
+     "bytes": 80094
+    },
+    {
+     "slot": 8,
+     "source": "B367451548401063A0_002.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 704,
+     "mae32": 2.187,
+     "sourceSHA256": "11012bdae503ca65ddd88b3bd8f39b440b4d4b6eb4ac46a9ea95d0f30c2b11ef",
+     "file": "c37a11ad432456216fcf-8-704.webp",
+     "sha256": "5c5ea24785989f6ea29e48276282f9a03af88555b856765cade5a841ed3184db",
+     "bytes": 92726
+    }
+   ]
+  },
+  "B368551548301063A0": {
+   "sheet": "11-SW-15B",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-15B.zip",
+   "tile": "e1760a613f6c556165a1",
+   "slots": [
+    {
+     "slot": 14,
+     "source": "B368551548301063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 896,
+     "mae32": 2.874,
+     "sourceSHA256": "1b846812df09e9d9ec0b91b87926064c017a872f018c0aff469acefd994c2c54",
+     "file": "e1760a613f6c556165a1-14-896.webp",
+     "sha256": "78d89d6c29a45b1d3f792d27ef285d405ef6a37e1263316419bb2ac976a119ff",
+     "bytes": 140790
+    },
+    {
+     "slot": 15,
+     "source": "B368551548301063A0_002.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 704,
+     "mae32": 2.615,
+     "sourceSHA256": "ff290a810db69eb2557dda0e63b3df4927e30657aad78a98898932ffb7f99fdb",
+     "file": "e1760a613f6c556165a1-15-704.webp",
+     "sha256": "e9de38988b8045c4870710f8823796ccae3b84bb1ede9adf9b8d3362736b08b2",
+     "bytes": 103250
+    }
+   ]
+  },
+  "B367061539701063A0": {
+   "sheet": "11-SW-15A",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-15A.zip",
+   "tile": "9962020af5aeba81b899",
+   "slots": [
+    {
+     "slot": 43,
+     "source": "B367061539701063A0_001.jpg",
+     "original": [
+      1024,
+      1024
+     ],
+     "size": 896,
+     "mae32": 1.313,
+     "sourceSHA256": "55e702189ee58a464ded5c9b17ea46c50d3a4739b23447d33da4b18b714eb8c6",
+     "file": "9962020af5aeba81b899-43-896.webp",
+     "sha256": "9091d8c633e967eeafabb7c4cac67f99177bbb18a94d87423cb1729864d0abea",
+     "bytes": 23004
+    }
+   ]
+  },
+  "B367341564101063A0": {
+   "sheet": "11-SW-10C",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-10C.zip",
+   "tile": "445c2a77e33a745b7768",
+   "slots": [
+    {
+     "slot": 8,
+     "source": "B367341564101063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 960,
+     "mae32": 1.49,
+     "sourceSHA256": "a32d6e05df1ba54599c7cafe0dc3ada81cc2e8da335ff4effa5ceab9bb3f0e96",
+     "file": "445c2a77e33a745b7768-8-960.webp",
+     "sha256": "c44f4ee65e3048233e005f3f42de9b23adbd0d50fc8e41645b22dd80667b7fda",
+     "bytes": 75900
+    },
+    {
+     "slot": 9,
+     "source": "B367341564101063A0_002.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1152,
+     "mae32": 2.069,
+     "sourceSHA256": "01c2204dd11083bba7c24ab1661379f0c8c52c023527b361519d3171d29daebb",
+     "file": "445c2a77e33a745b7768-9-1152.webp",
+     "sha256": "2f1373a542f740ffce73955a465682bfdfb332fe96c281c6f40d8d0d40c3a0d9",
+     "bytes": 177676
+    },
+    {
+     "slot": 10,
+     "source": "B367341564101063A0_003.jpg",
+     "original": [
+      1024,
+      4096
+     ],
+     "size": 768,
+     "mae32": 0.762,
+     "sourceSHA256": "8bf5c8682dd7cacdbf4e648247e2aa037c21432ac5bcd76aa1fcb9bf2e2d5467",
+     "file": "445c2a77e33a745b7768-10-768.webp",
+     "sha256": "a743b6999f36b6fdbd276b9e79858c17fb0dd7108f8b5ed26e4f252992268818",
+     "bytes": 11948
+    }
+   ]
+  },
+  "B370311573002063A0": {
+   "sheet": "11-SW-10D",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-10D.zip",
+   "tile": "a85dc888537cec69889a",
+   "slots": [
+    {
+     "slot": 34,
+     "source": "B370311573002063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1024,
+     "mae32": 1.353,
+     "sourceSHA256": "c4bb3adda13df17b89c733fd23baf094289b8c4f2f0c82296ed1eba642bca4e2",
+     "file": "a85dc888537cec69889a-34-1024.webp",
+     "sha256": "e9cbbdf9d2ed83e3b0c3d5915ee1e70ef3836c9f22be029eb637b4b0d734be0f",
+     "bytes": 44778
+    },
+    {
+     "slot": 35,
+     "source": "B370311573002063A0_002.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1536,
+     "mae32": 1.608,
+     "sourceSHA256": "7f454334cdd55fd2c8e0fe23fa5a60dd3a1c38a05bce55cd9f42f4e14613ce26",
+     "file": "a85dc888537cec69889a-35-1536.webp",
+     "sha256": "3911e38a258420d8ae1c6a8727752dc2b4295666d70cf57ab9d47830a7830da3",
+     "bytes": 220622
+    },
+    {
+     "slot": 36,
+     "source": "B370311573002063A0_003.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1536,
+     "mae32": 1.407,
+     "sourceSHA256": "186a62ef21834d067d07b06bf7d84e7a9c9cfa49c8db8e1ae881c174637f64cb",
+     "file": "a85dc888537cec69889a-36-1536.webp",
+     "sha256": "a4c50eeed771c31082a93fab923d14bde5d74ee4dcb7e343d92f4dab95ead5db",
+     "bytes": 221568
+    }
+   ]
+  },
+  "B370121572501063A0": {
+   "sheet": "11-SW-10D",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-10D.zip",
+   "tile": "a85dc888537cec69889a",
+   "slots": [
+    {
+     "slot": 25,
+     "source": "B370121572501063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 896,
+     "mae32": 1.433,
+     "sourceSHA256": "298cdf025649a538bed9b4fa5a8f314c4174c930bde72d15d52e3b5ad5989c98",
+     "file": "a85dc888537cec69889a-25-896.webp",
+     "sha256": "14799a5b51b4abb2eeb26840c7e82ea50bf7b7c5a300180ee7baf6d3e4163a8d",
+     "bytes": 93070
+    }
+   ]
+  },
+  "B370501571601063A0": {
+   "sheet": "11-SW-10D",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SW-10D.zip",
+   "tile": "a85dc888537cec69889a",
+   "slots": [
+    {
+     "slot": 40,
+     "source": "B370501571601063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 896,
+     "mae32": 1.744,
+     "sourceSHA256": "e0377d962090851dd0e39eb703b81642a825659026088bd260f0d6f2883bc3bb",
+     "file": "a85dc888537cec69889a-40-896.webp",
+     "sha256": "071a55b1ea70407980fc7b40d326ccc5f15dbb6f40ef4c09cbbae9e6bd849af1",
+     "bytes": 107244
+    }
+   ]
+  },
+  "B375861567001063A0": {
+   "sheet": "11-SE-6C",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-6C.zip",
+   "tile": "9286ff84cf1265a24517",
+   "slots": [
+    {
+     "slot": 0,
+     "source": "B375861567001063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 896,
+     "mae32": 1.468,
+     "sourceSHA256": "8604ef59c5b53183ce81248be0783ef78196d2c04273792bcac4f6ee3bfb2914",
+     "file": "9286ff84cf1265a24517-0-896.webp",
+     "sha256": "8a58acadf33c1b65d25b667c1df34ff35c5447718b8d93c46625881b02838e4e",
+     "bytes": 88294
+    },
+    {
+     "slot": 1,
+     "source": "B375861567001063A0_002.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 832,
+     "mae32": 1.526,
+     "sourceSHA256": "1a9f7b1f016d21b808b971810e0401691005422c9fc24dd05274c0a555d720a3",
+     "file": "9286ff84cf1265a24517-1-832.webp",
+     "sha256": "495593f1c616cfd5193cdc9c91ebacd20fd7bb79da760483b3941d639b10a92e",
+     "bytes": 59140
+    },
+    {
+     "slot": 2,
+     "source": "B375861567001063A0_003.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.62,
+     "sourceSHA256": "0eef0baac72b6b8445ee8202cf438ca449aabab528fd9716844988926696be48",
+     "file": "9286ff84cf1265a24517-2-768.webp",
+     "sha256": "34026effd0838cace92fec2f5a5d2939cc873c960c3f04eada39cf4b87d18e0e",
+     "bytes": 90900
+    },
+    {
+     "slot": 3,
+     "source": "B375861567001063A0_004.jpg",
+     "original": [
+      2048,
+      4096
+     ],
+     "size": 832,
+     "mae32": 3.11,
+     "sourceSHA256": "174aabb269d153507d651ee49a52bfb2c340af08acd7810bef070059a48bda2e",
+     "file": "9286ff84cf1265a24517-3-832.webp",
+     "sha256": "0591963950be8670bd9fdaa391b6ded03f04f0d19c1af6aedb324ccaba91faf9",
+     "bytes": 132216
+    },
+    {
+     "slot": 4,
+     "source": "B375861567001063A0_005.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.75,
+     "sourceSHA256": "729a376e231e65c735e439e5c97a2722f46f62820d0b1957c740f1e2fa8e5423",
+     "file": "9286ff84cf1265a24517-4-768.webp",
+     "sha256": "77da527034895b739a6c1fd441529f2dc3b129effbb89e378999bf02c0a5b705",
+     "bytes": 60892
+    },
+    {
+     "slot": 5,
+     "source": "B375861567001063A0_006.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 2.226,
+     "sourceSHA256": "9fa22f6788c90346210ea635193a582b52b6eee9f1f7d8fe03716864bd1a2389",
+     "file": "9286ff84cf1265a24517-5-768.webp",
+     "sha256": "8a7f69c70c4fd61315d18590a647041a57abb13222c5d59d077e8f783b27c0ad",
+     "bytes": 82002
+    },
+    {
+     "slot": 6,
+     "source": "B375861567001063A0_007.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.786,
+     "sourceSHA256": "7d56fa951cd320a3657b232bd16edc801c69424b603e2afc0609134afcaf54fb",
+     "file": "9286ff84cf1265a24517-6-768.webp",
+     "sha256": "1544a77e29bd7551c0df88e4f4e3c29c4cc6d43b2d4eda387979f8088cf1da4f",
+     "bytes": 23156
+    },
+    {
+     "slot": 7,
+     "source": "B375861567001063A0_008.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1408,
+     "mae32": 1.187,
+     "sourceSHA256": "00dd516dc470dd1ef91f749f1e880965b9430a80fb63f11f96286fe6ed05c83f",
+     "file": "9286ff84cf1265a24517-7-1408.webp",
+     "sha256": "bf5c42c1caf7fd6e71c307dce61290ec528f6c1780575c015c0f17674c8aab15",
+     "bytes": 60818
+    }
+   ]
+  },
+  "B375841567402063A0": {
+   "sheet": "11-SE-6C",
+   "release": "2026-09-22 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-6C.zip",
+   "tile": "167202272dd0d8dfcef0",
+   "slots": [
+    {
+     "slot": 7,
+     "source": "B375841567402063A0_008.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 960,
+     "mae32": 1.625,
+     "sourceSHA256": "e12e8062704b7bc0c684e210cdd76df68bd72696fcda5f68cea7613b64f4e20f",
+     "file": "167202272dd0d8dfcef0-7-960.webp",
+     "sha256": "b5fdecccee057f1eb0a1cfc2ef2fc5eb62767720e4edd575f25b95bd4fbe9728",
+     "bytes": 63294
+    },
+    {
+     "slot": 11,
+     "source": "B375841567402063A0_012.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 960,
+     "mae32": 1.791,
+     "sourceSHA256": "811ab8e270a4f91a0ae6b6869ed54cdc6d4c3136074f8cb59a29aa6e96e40772",
+     "file": "167202272dd0d8dfcef0-11-960.webp",
+     "sha256": "2f08cbe03ab908a94e69988dd0b98de6bb0a00fcbd3a1703640f11a2513fd034",
+     "bytes": 80824
+    },
+    {
+     "slot": 12,
+     "source": "B375841567402063A0_013.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.706,
+     "sourceSHA256": "0167c4926fc6fe926aba786977475e17e3a792d537ccf578dddcc4ac14d9cf8e",
+     "file": "167202272dd0d8dfcef0-12-768.webp",
+     "sha256": "3e64530f472b0f05156619d3fe59fc8c50cfdc67e5c29615add4369e5eaa47e4",
+     "bytes": 73070
+    }
+   ]
+  },
+  "B379171685001063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "88fe5afc71e72653729e",
+   "slots": [
+    {
+     "slot": 0,
+     "source": "B379171685001063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1152,
+     "mae32": 1.198,
+     "sourceSHA256": "44c740d58e1e8074d5fb0318d31ca43ca691ff1bc51365a5490b992383ed5d49",
+     "file": "88fe5afc71e72653729e-0-1152.webp",
+     "sha256": "e3073e15f9702931b549569810f312e4c95e4837afe8882fd35b3224a7173963",
+     "bytes": 97554
+    },
+    {
+     "slot": 1,
+     "source": "B379171685001063A0_002.jpg",
+     "original": [
+      512,
+      4096
+     ],
+     "size": 512,
+     "mae32": 0.152,
+     "sourceSHA256": "ae5787fbf0f13eaa38e4f8c4547294f423ec414a0e6864932c1a40d59d48e22d",
+     "file": "88fe5afc71e72653729e-1-512.webp",
+     "sha256": "93063fc634e58e78dd8e8d1603fe9b988234da7cc47921acda1a7f40f6b3f601",
+     "bytes": 2700
+    }
+   ]
+  },
+  "B379421687001063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "88fe5afc71e72653729e",
+   "slots": [
+    {
+     "slot": 2,
+     "source": "B379421687001063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1024,
+     "mae32": 1.818,
+     "sourceSHA256": "98520c8d28334dd4758e3ace19e33b18596c1ed48417c80194fbff5d3f437fac",
+     "file": "88fe5afc71e72653729e-2-1024.webp",
+     "sha256": "6b28bf39795ece44a186b44f9fc041b8d4c7e45dc93b8d9bc230ee605b16e4e4",
+     "bytes": 115820
+    }
+   ]
+  },
+  "B379581688901063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "88fe5afc71e72653729e",
+   "slots": [
+    {
+     "slot": 5,
+     "source": "B379581688901063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1024,
+     "mae32": 1.367,
+     "sourceSHA256": "613d90c0d9cd425e337d82a1c872ad9f3ee77abbb73851634cf945d28c5cfa9b",
+     "file": "88fe5afc71e72653729e-5-1024.webp",
+     "sha256": "e4e02fb442046d149742e3908bd2365653f3c58958782a8df777815f6dcc3ff4",
+     "bytes": 103838
+    }
+   ]
+  },
+  "B379771690801063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "88fe5afc71e72653729e",
+   "slots": [
+    {
+     "slot": 8,
+     "source": "B379771690801063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1024,
+     "mae32": 1.695,
+     "sourceSHA256": "52d6981bfbacc4d871edf6306a87d0ff0d8658e43eca3cc61ccd4e5c8c1fdcf4",
+     "file": "88fe5afc71e72653729e-8-1024.webp",
+     "sha256": "4ee70bcfe4275fd72e2a4017c20d4821a09c40eb395b8567e6f7edf9917bb35b",
+     "bytes": 118312
+    }
+   ]
+  },
+  "B379921692901063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "88fe5afc71e72653729e",
+   "slots": [
+    {
+     "slot": 9,
+     "source": "B379921692901063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1024,
+     "mae32": 1.492,
+     "sourceSHA256": "f212939b015ecee7e174c2eae93ddb4b37220e92ada498e262ab817507ab36d7",
+     "file": "88fe5afc71e72653729e-9-1024.webp",
+     "sha256": "5d5a10cb851e270a68a819e3d24ce70921d5d4357a18d04b34f577304a7fd9d9",
+     "bytes": 93180
+    },
+    {
+     "slot": 10,
+     "source": "B379921692901063A0_002.jpg",
+     "original": [
+      1024,
+      2048
+     ],
+     "size": 704,
+     "mae32": 0.972,
+     "sourceSHA256": "2db4be8a83351fd96639a1e536c0920dbe1fc7c29d6e4b8a39431f4ad11a2887",
+     "file": "88fe5afc71e72653729e-10-704.webp",
+     "sha256": "3746c28fd0b4d4bb7a757d7bc809d50ba7eaa0a93f4ae5ca271ed87f08878719",
+     "bytes": 31982
+    }
+   ]
+  },
+  "B380231695201063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "212b9aeb603234e5a8f2",
+   "slots": [
+    {
+     "slot": 0,
+     "source": "B380231695201063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 1152,
+     "mae32": 1.354,
+     "sourceSHA256": "51362a2dc66b6b5a0dbd10e5fa56c1e0e5ffbd7a786dbde80e5a4b07616090dd",
+     "file": "212b9aeb603234e5a8f2-0-1152.webp",
+     "sha256": "b4bbf62c77701b30b0e5ad362a7e9347c40024531fee3ec0e759c45721742cb5",
+     "bytes": 130994
+    },
+    {
+     "slot": 1,
+     "source": "B380231695201063A0_002.jpg",
+     "original": [
+      1024,
+      2048
+     ],
+     "size": 896,
+     "mae32": 1.402,
+     "sourceSHA256": "d5517a911a944aee3d8d02e3114a84364a9ede449b78122e4c765830e87a814f",
+     "file": "212b9aeb603234e5a8f2-1-896.webp",
+     "sha256": "8dfb6881e7595122e9b54e291ff965f683570c21b7f046d8894b94ebd6ab0e9d",
+     "bytes": 78746
+    }
+   ]
+  },
+  "B380451693401063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "18a75f5c9b5f7ed4f75e",
+   "slots": [
+    {
+     "slot": 1,
+     "source": "B380451693401063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.185,
+     "sourceSHA256": "8e786af109cbe5fe234a31700fab08741163afaadaffdb2fb6047ae84c2a2a99",
+     "file": "18a75f5c9b5f7ed4f75e-1-768.webp",
+     "sha256": "5a4b4cb715e8cac51f07fb4dda0fe37c391f08c60b3ccad5d8007a59a46467b7",
+     "bytes": 56848
+    },
+    {
+     "slot": 2,
+     "source": "B380451693401063A0_002.jpg",
+     "original": [
+      512,
+      2048
+     ],
+     "size": 512,
+     "mae32": 0.573,
+     "sourceSHA256": "1e15278a18fee56206b292c9e42a699257688ee5d7a2dba09d34dae71357e55a",
+     "file": "18a75f5c9b5f7ed4f75e-2-512.webp",
+     "sha256": "b4b1cded6a50b59ffcf1a8efcdf900972063e138f40bdda3eef868b6a13c4237",
+     "bytes": 11426
+    }
+   ]
+  },
+  "B380671691501063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "18a75f5c9b5f7ed4f75e",
+   "slots": [
+    {
+     "slot": 3,
+     "source": "B380671691501063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.533,
+     "sourceSHA256": "1843e3d59731189e3da09773e3f76cb8e4042fa42dfa5a4619cecab62e9c9af6",
+     "file": "18a75f5c9b5f7ed4f75e-3-768.webp",
+     "sha256": "a9dd365a807302bcab22b558e7024d9ad81cf130c9e0ff32fc82ac7cdfc3592d",
+     "bytes": 68314
+    },
+    {
+     "slot": 4,
+     "source": "B380671691501063A0_002.jpg",
+     "original": [
+      512,
+      2048
+     ],
+     "size": 512,
+     "mae32": 0.511,
+     "sourceSHA256": "0c0b86527c7a506f0a192a9ed118accb93bca656e89c6b4a35485d77af9716aa",
+     "file": "18a75f5c9b5f7ed4f75e-4-512.webp",
+     "sha256": "91083bef51e7bae06bbdb40a85f5b04059c2a842313ce3631b00b1f3df52d9b2",
+     "bytes": 7466
+    }
+   ]
+  },
+  "B381401691701063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "18a75f5c9b5f7ed4f75e",
+   "slots": [
+    {
+     "slot": 18,
+     "source": "B381401691701063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 1.403,
+     "sourceSHA256": "913b7b63440305c264bd09e17792caf7cdb83a39dd9132de6aa6e1b4bb268e2f",
+     "file": "18a75f5c9b5f7ed4f75e-18-768.webp",
+     "sha256": "d31eee412547beeef326268d0115b56730ac7dd8c23075b8723975fe28ad091e",
+     "bytes": 59866
+    }
+   ]
+  },
+  "B379491682502063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "88fe5afc71e72653729e",
+   "slots": [
+    {
+     "slot": 3,
+     "source": "B379491682502063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 640,
+     "mae32": 1.599,
+     "sourceSHA256": "d242cc1510bc9aed7a0284a4761eeb6980da1b3e362d42c77aad634f58419454",
+     "file": "88fe5afc71e72653729e-3-640.webp",
+     "sha256": "cb97afd2a8985afa3efbe94a2e363b220553da6725ae12d7c83b7e3ed125bc5a",
+     "bytes": 29894
+    }
+   ]
+  },
+  "B379671689902063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "88fe5afc71e72653729e",
+   "slots": [
+    {
+     "slot": 6,
+     "source": "B379671689902063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 768,
+     "mae32": 0.517,
+     "sourceSHA256": "127c68bab505683da69da328c5808a08f50fd6f6e4124c8595505601cf1a7662",
+     "file": "88fe5afc71e72653729e-6-768.webp",
+     "sha256": "d6e7631abc8baa190317e0efe1d696f08e79faaa33895818d5d3ff1de1de7448",
+     "bytes": 23304
+    }
+   ]
+  },
+  "B380411693602063A0": {
+   "sheet": "11-SE-1C",
+   "release": "2026-12-01 16:00:00",
+   "surveyDate": null,
+   "src": "https://download.map.gov.hk/api/3d-zip/GLTF/11-SE-1C.zip",
+   "tile": "18a75f5c9b5f7ed4f75e",
+   "slots": [
+    {
+     "slot": 0,
+     "source": "B380411693602063A0_001.jpg",
+     "original": [
+      4096,
+      4096
+     ],
+     "size": 704,
+     "mae32": 1.009,
+     "sourceSHA256": "4c328ee84c8e3e01d7225f747fa177871f37203cd5acbf879f52857e66cf7e65",
+     "file": "18a75f5c9b5f7ed4f75e-0-704.webp",
+     "sha256": "7e35765f1dd974e021fced7f10d72a396c014bf1135e885d95dc829b22d247e8",
+     "bytes": 36310
+    }
+   ]
+  }
+ }
+}

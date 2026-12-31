@@ -92,20 +92,63 @@ main>[data-screen],#mk #splash [data-screen]{position:absolute;z-index:3;top:max
 <body>
 <main><button type="button" data-screen>全螢幕</button>
 <header><img src="./icon.png" alt="">@minorinhktaxi</header>
-<section><h1>HK Taxi Simulator</h1><p class="subtitle">港島的士試駕</p></section>
+<section><h1>HK Taxi Simulator</h1><p class="subtitle">港島的士試駕　·　免下載，即開即玩</p></section>
 <footer>
 <div class="tips">
 <svg class="mobile" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="22" height="13" rx="3"/><path d="M20 11v5"/></svg>
 <span class="mobile">打橫手機，左手轉向，右手畀油</span><span class="desktop">WASD 駕駛，空白鍵煞車，R 轉波</span>
 </div>
 <nav aria-label="揀玩法">
-<a id="book" href="./full.html?buildings=1#taxi-quick"><svg viewBox="0 0 28 28"><path d="M3 15l3-7h16l3 7v8H3zM3 15h22M6 23v2m16-2v2M7 19h2m10 0h2M10 8l1-4h6l1 4"/></svg><span><b>的士接單 · HK 3D</b><small>載客、導航與政府實景建築</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-<a id="quick" href="./light.html?v=9dbe7a9ee9abf52d"><svg viewBox="0 0 28 28"><path d="M3 24V13a11 11 0 0 1 22 0v11h-4V13a7 7 0 0 0-14 0v11zM14 14v2m0 4v4"/></svg><span><b>隧道口出發</b><small>紅隧、西隧、東隧任揀</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-<a id="free" href="./full.html?buildings=1#map"><svg viewBox="0 0 28 28"><path d="M2.5 7l8-3.5 7 3.5 8-3.5V21l-8 3.5-7-3.5-8 3.5zM10.5 3.5V21m7-14v17.5"/></svg><span><b>政府 3D 自由駕駛</b><small>沿港島真實建築自由兜風</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+<a id="book" href="./full.html?buildings=1&amp;v=44962560f41539f2#taxi-quick"><svg viewBox="0 0 28 28"><path d="M3 15l3-7h16l3 7v8H3zM3 15h22M6 23v2m16-2v2M7 19h2m10 0h2M10 8l1-4h6l1 4"/></svg><span><b>的士接單 · HK 3D</b><small>載客、導航與政府實景建築</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+<a id="quick" href="./light.html?v=123f286d8f1bb4a3"><svg viewBox="0 0 28 28"><path d="M3 24V13a11 11 0 0 1 22 0v11h-4V13a7 7 0 0 0-14 0v11zM14 14v2m0 4v4"/></svg><span><b>隧道口出發</b><small>紅隧、西隧、東隧任揀</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+<a id="free" href="./full.html?buildings=1&amp;v=44962560f41539f2#map"><svg viewBox="0 0 28 28"><path d="M2.5 7l8-3.5 7 3.5 8-3.5V21l-8 3.5-7-3.5-8 3.5zM10.5 3.5V21m7-14v17.5"/></svg><span><b>自由駕駛 · HK 3D</b><small>地圖揀起點，開車後撳「導航」</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
 </nav>
-<p class="note">地圖沿途載入<span>·</span>唔會儲存進度<span>·</span>只供遊戲體驗</p>
+<p class="note"><button type="button" id="playHelp" aria-haspopup="dialog">玩法同遊戲連結 ↗</button><span>·</span>免下載<span>·</span>只供遊戲體驗</p>
 </footer>
 </main>
+<dialog id="playGuide" aria-labelledby="howTitle">
+ <form method="dialog">
+  <div class="helpHeading"><h2 id="howTitle">第一次揸？</h2><button type="submit" autofocus>完成</button></div>
+  <dl>
+   <dt>想練路</dt><dd>揀「自由駕駛」，撳地圖或搜尋街名揀起點。開車後撳「導航」揀終點。想練同一個路口，喺暫停選單記低練習點，離開遊戲就會清除。</dd>
+   <dt>想接客</dt><dd>揀「的士接單」，跟住地圖去黃色標記停車接客，再去綠色標記落客。箭嘴只提示路線，轉線要睇路牌同地線。</dd>
+   <dt>手機點控制？</dt><dd>左右拉動轉向，另一隻手可以同時畀油或煞車。撳暫停 → 駕駛設定，可以換軚盤、調靈敏度同對調左右手。</dd>
+   <dt>開唔到或者好窒？</dt><dd>喺 IG 或 Threads 入面撳「⋯」，用 Safari 或 Chrome 開啟。轉唔到橫向可以先解除手機旋轉鎖定。試吓「隧道口出發」，或者喺暫停選單揀「流暢」。</dd>
+  </dl>
+  <label for="gameURL">公開遊戲連結</label>
+  <div class="copyGame"><input id="gameURL" readonly value="https://minorinhktaxi.github.io/"><button type="button" id="copyGame">複製</button></div>
+  <output id="copyResult" role="status"></output>
+ </form>
+</dialog>
+<style>
+#playHelp{font:inherit;color:#ffdf74;background:none;border:0;cursor:pointer;padding:8px 0;margin-block:-8px;text-underline-offset:3px}
+#playHelp:hover{text-decoration:underline}
+#playGuide{color:#eef4f7;border:1px solid #405766;background:#10212b;border-radius:14px;width:min(92vw,540px);max-height:calc(var(--visibleHeight,100vh) - 24px);padding:0 20px 10px;overflow:auto;overscroll-behavior:contain;line-height:1.55}
+#playGuide::backdrop{background:#06121cd6}
+.helpHeading,.copyGame{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.helpHeading{position:sticky;top:0;background:#10212b;padding:14px 0 10px;border-bottom:1px solid #fff2}
+#playGuide h2{font-size:21px;margin:0}
+#playGuide dt,#playGuide label{font-weight:700;color:#ffda54}
+#playGuide dd{margin:2px 0 13px;font-size:15px;color:#e4edf1}
+#playGuide button{border:none;cursor:pointer;border-radius:8px;background:#ffda54;color:#13212b;font:inherit;font-weight:700;min-height:40px;padding:6px 14px;flex:none}
+.copyGame{margin-top:6px}
+#gameURL{min-width:0;flex:1;border:1px solid #ffffff33;color:white;background:#1e3340;padding:10px 8px;border-radius:8px;font-size:16px}
+#copyResult{display:block;min-height:24px;margin-top:5px;font-size:13px;color:#abcddf}
+@media(max-height:355px){main .tips{margin-block:4px}main nav a{padding-block:4px}main .note{font-size:.72rem}}
+</style>
+<script>
+(()=>{
+ const guide=document.getElementById('playGuide'),field=document.getElementById('gameURL'),result=document.getElementById('copyResult');
+ document.getElementById('playHelp').onclick=()=>{result.textContent='';guide.showModal();guide.scrollTop=0};
+ field.onclick=()=>field.select();
+ document.getElementById('copyGame').onclick=async()=>{
+   try{
+     await navigator.clipboard.writeText(field.value);
+     result.textContent='已複製公開遊戲連結。';
+   }catch{field.focus();field.select();result.textContent='請長按連結，揀「複製」。'}
+ };
+})();
+</script>
 <style>
 #screenTip{border-radius:12px;background:#0f1c26;border-color:#ffffff24}
 #screenTip b{color:#fff;font-weight:700}
