@@ -12,6 +12,83 @@
     ? {sky:560,near:102,budget:86*1048576}
     : {sky:900,near:153,budget:176*1048576};
   const stat=(key,v)=>{v=String(v);if(control.dataset[key]!==v)control.dataset[key]=v};
+  const g2Cuts = (function surveyCuts(path,sha,edit){
+ let table=null,ok=0,fail=0;
+ const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ return {
+  async load(){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+   try{
+    const r=await fetch(path,{credentials:'omit',redirect:'error',mode:'same-origin',signal:controller.signal});
+    if(!r.ok)throw Error('Missing survey plan');
+    const b=await r.arrayBuffer();
+    if(await digest(b)!==sha)throw Error('Unexpected survey plan');
+    const data=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    stat('cutPlan',Object.keys(data).length);table=data
+   }catch(e){stat('cutPlan','original');console.warn('Using original survey',e)}
+   finally{clearTimeout(timer)}
+  },
+  async apply(tile,bytes,m){
+   if(!table||!Object.hasOwn(table,tile.hash))return m;
+   try{
+    const plan=table[tile.hash];
+    if(await digest(bytes)!==plan[0])throw Error('Survey has changed');
+    const result=edit(m,plan);stat('cutTiles',++ok);return result
+   }catch(e){stat('cutFallback',++fail);console.warn('Using unmodified model',tile.hash,e);return m}
+  }
+ }
+})("./assets/fd524b00488241bf.bin","fd524b00488241bfba2081d831c1bd697ff45f29808f6ba8c78f4892c691a217",function editSurvey(m,plan){
+ const [,nv,ni,faces,panels=[]]=plan,src=m.vertices,index=m.indices;
+ if(m.expanded||nv*6!==src.length||ni!==index.length||!faces.length||panels.length%18)throw Error('Invalid shell dimensions');
+ const q=10000000;
+ let count=0,last=-1;
+ for(const f of faces){
+  if(!Number.isInteger(f[0])||f[0]<=last||f[0]>=ni/3||(f.length-1)%6)throw Error('Invalid shell index');
+  count+=(f.length-1)/2;last=f[0]
+ }
+ const half=v=>{
+  const e=(v>>10)&31,u=v&1023;
+  if(e===31)throw Error('Invalid shell texture coordinate');
+  return (v&32768?-1:1)*(e?(1+u/1024)*Math.pow(2,e-15):u/16777216)
+ };
+ const n=nv+count+panels.length/6;
+ if(n>1600000)throw Error('Excessive shell vertex count');
+ const v=new Float32Array(n*6),ids=new Uint32Array(ni-3*faces.length+count+panels.length/6);
+ for(let i=0;i<src.length;i+=6){
+  v[i]=src[i]/65535;v[i+1]=src[i+1]/65535;v[i+2]=src[i+2]/65535;
+  v[i+3]=src[i+3];v[i+4]=half(src[i+4]);v[i+5]=half(src[i+5])
+ }
+ let j=0,at=0,end=nv;
+ for(let f of faces){
+  const pos=f[0]*3;
+  if(pos>j){ids.set(index.subarray(j,pos),at);at+=pos-j}
+  const a=index[pos]*6,b=index[pos+1]*6,c=index[pos+2]*6,slot=v[a+3];j=pos+3;
+  if(slot!==v[b+3]||slot!==v[c+3]||slot===undefined)throw Error('Crossed survey materials');
+  const cache=new Map();
+  for(let k=1;k<f.length;k+=2){
+   const u=f[k],w=f[k+1];
+   if(!Number.isInteger(u)||!Number.isInteger(w)||u<0||w<0||u+w>q)throw Error('Bad survey point');
+   if(u===q){ids[at++]=a/6;continue}
+   if(w===q){ids[at++]=b/6;continue}
+   if(u===0&&w===0){ids[at++]=c/6;continue}
+   const key=u*(q+1)+w;
+   if(cache.has(key)){ids[at++]=cache.get(key);continue}
+   const i=end*6;cache.set(key,end);
+   for(let h=0;h<6;h++)v[i+h]=h===3?slot:(u*v[a+h]+w*v[b+h]+(q-u-w)*v[c+h])/q;
+   ids[at++]=end++
+  }
+ }
+ ids.set(index.subarray(j),at);at+=ni-j;
+ for(let k=0;k<panels.length;k+=6){
+  const i=end*6;
+  v[i]=panels[k]/q;v[i+1]=panels[k+1]/q;v[i+2]=panels[k+2]/q;
+  v[i+3]=panels[k+5];v[i+4]=panels[k+3]/1000000;v[i+5]=panels[k+4]/1000000;
+  if(!Number.isFinite(v[i]+v[i+1]+v[i+2]+v[i+4]+v[i+5]))throw Error('Invalid wall face');
+  ids[at++]=end++
+ }
+ if(at!==ids.length)throw Error('Invalid shell count');
+ return {expanded:true,vertices:v.slice(0,end*6),indices:end<65536?new Uint16Array(ids):ids,type:end<65536?'UNSIGNED_SHORT':'UNSIGNED_INT'}
+});
   const grid = [
     [-.170706871,.377356441],[-.804569984,.021061628],
     [-.0210576552,.0187918674],[-.000027930895,.0320454994],
@@ -156,6 +233,81 @@
     '#version 300 es','precision highp float;',
     'in vec2 tex;in vec3 local;flat in vec2 origin;uniform sampler2D image;',
     'uniform float horizon;uniform vec3 atlasInfo;uniform float night;uniform vec3 eye;out vec4 result;',
+    "uniform highp sampler2D uShadow;",
+    "uniform float uFullShade,uShadowOn;",
+    "uniform mat4 uShadeMid,uShadeFar,uShadeRoof,uSunVp;",
+    "const vec3 sun=normalize(vec3(-.645,.727,.236));",
+    "vec3 vWorld;vec4 vShadow;",
+    "float atlasEdge(vec3 p){",
+    " return min(min(p.x,1.-p.x),min(p.y,1.-p.y));",
+    "}",
+    "// Receiver-plane bias in shadow texels, independent of the street gradient.",
+    "float atlasVisibility(vec3 p,vec2 quadrant,float scale,vec3 n){",
+    " vec2 local=p.xy*2048.-.5;",
+    " vec2 base=floor(local+.5);",
+    " vec2 rem=local-base;",
+    " vec3 east=normalize(cross(vec3(0.,1.,0.),sun));",
+    " vec3 north=cross(sun,east);",
+    " float approach=dot(n,sun);",
+    " vec2 slope=vec2(dot(n,east),dot(n,north))*scale/(1440.*(abs(approach)>.075?approach:.075));",
+    " slope=clamp(slope,vec2(-.00035),vec2(.00035));",
+    " float receiver=p.z-.032/1440.-.19*scale/1440.;",
+    " float w=0.;",
+    " // Separable subpixel weights avoid crawling along thin overhead structures.",
+    " for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){",
+    "  vec2 off=vec2(float(i),float(j)),d=off-rem;",
+    "  vec2 tap=base+off+quadrant;",
+    "  vec2 weights=max(vec2(0.),vec2(1.5)-abs(d));",
+    "  float value=texelFetch(uShadow,ivec2(tap),0).r;",
+    "  w+=step(receiver+dot(slope,off-rem),value)*weights.x*weights.y;",
+    " }",
+    " vec2 integral=2.5-abs(rem);",
+    " return w/(integral.x*integral.y);",
+    "}",
+    "float distantVisibility(vec3 p){",
+    " float edge=atlasEdge(p);",
+    " if(edge<.005)return 1.;",
+    " vec2 tex=(p.xy+vec2(0.,1.))*.5;",
+    " float w=0.;",
+    " for(int i=0;i<=1;i++)for(int j=0;j<=1;j++)",
+    "  w+=step(p.z-.00017,textureLod(uShadow,tex+(vec2(i,j)-.5)/4096.,0.).r);",
+    " return mix(1.,w*.25,smoothstep(.005,.14,edge));",
+    "}",
+    "float sunVisibility(vec3 n){",
+    " if(uShadowOn<.5)return 1.;",
+    " vec3 sc=vShadow.xyz*.5+.5;",
+    " float edge=atlasEdge(sc);",
+    " float near=1.;",
+    " if(edge>.003)near=atlasVisibility(sc,vec2(0.),.037109375,n);",
+    " if(edge>.125)return near;",
+    " float mid=1.;",
+    " if(uFullShade>.5){",
+    "  vec3 q=(uShadeMid*vec4(vWorld,1.)).xyz*.5+.5;",
+    "  float weight=atlasEdge(q);",
+    "  if(weight>.004)mid=atlasVisibility(q,vec2(2048.,0.),.13378906,n);",
+    "  if(weight<.128){",
+    "   vec3 p=(uShadeFar*vec4(vWorld,1.)).xyz*.5+.5;",
+    "   mid=mix(distantVisibility(p),mid,smoothstep(.004,.128,weight));",
+    "  }",
+    " }",
+    " return mix(mid,near,smoothstep(.003,.125,edge));",
+    "}",
+    "float streetCover(){",
+    " if(uFullShade<.5)return 0.;",
+    " vec3 p=(uShadeRoof*vec4(vWorld,1.)).xyz*.5+.5;",
+    " float edge=atlasEdge(p);",
+    " if(edge<.015)return 0.;",
+    " vec2 uv=.5+.5*p.xy;",
+    " float z=textureLod(uShadow,uv,0.).r;",
+    " float blocked=smoothstep(.6,2.2,(p.z-z)*1440.);",
+    " float w=2.*blocked;",
+    " for(int i=0;i<4;i++){",
+    "  vec2 d=vec2((i==0||i==1)?.0048:-.0048,(i==0||i==2)?.0048:-.0048);",
+    "  float ledge=textureLod(uShadow,uv+d,0.).r;",
+    "  w+=smoothstep(1.4,4.,1440.*(p.z-ledge));",
+    " }",
+    " return w*(1./6.)*smoothstep(.015,.16,edge);",
+    "}",
     'void main(){vec2 size=vec2(textureSize(image,0));float pitch=atlasInfo.x,columns=atlasInfo.y,gutter=atlasInfo.z;',
     'vec2 start=columns<.5?vec2(0.):vec2(mod(origin.x,columns),floor(origin.x/columns))*pitch+gutter;',
     'vec2 uv=(start+(pitch-2.*gutter)*fract(tex))/size;',
@@ -163,7 +315,35 @@
     'vec4 photo;',
     // Only the guarded Aberdeen entrance shell uses these negative slots.
     // The glass and its mullions stay on the sloped survey triangles.
-    'if(origin.x < -7.5){',
+    "if(origin.x < -8.5){",
+    " bool soffit=origin.x < -9.5;",
+    " float d=length(local);",
+    " vec2 cell=soffit?tex/vec2(2.65,1.46):tex/vec2(1.18,.61);",
+    " vec2 uvEdge=abs(fract(cell+.5)-.5);",
+    " vec2 aa=max(fwidth(cell),vec2(.001));",
+    " vec2 gap=(1.-smoothstep(vec2(.0028),vec2(.005)+aa*.63,uvEdge))*min(vec2(1.),vec2(.013)/aa);",
+    " vec2 rnd=fract(floor(cell)*vec2(.12917,.10317));rnd+=dot(rnd,rnd.yx+19.19);",
+    " float patina=fract((rnd.x+rnd.y)*rnd.x);",
+    " float variation=.011*sin(tex.x*4.1+sin(tex.y*1.34))+.009*sin(tex.y*6.52+cos(tex.x*9.3))+.007*cos(tex.y*3.32+tex.x*18.2);",
+    " float joint=max(gap.x,gap.y);",
+    " float textureFade=(1.-smoothstep(16.,71.,d));",
+    " float detail=(variation+(patina-.5)*.037-.092*joint)*textureFade;",
+    " vec3 granite=vec3(.454,.463,.451)+detail;",
+    " if(soffit){",
+    "   float rib=1.-smoothstep(.012,.023+aa.x*.4,uvEdge.x);",
+    "   granite=vec3(.306,.321,.333)+detail*.74-rib*.052*textureFade;",
+    " }else{",
+    "   float y=tex.y;",
+    "   float toe=1.-smoothstep(.53,.56,y);",
+    "   float coving=smoothstep(4.31,4.34,y);",
+    "   float ledge=1.-smoothstep(.022,.04+.36*fwidth(y),abs(y-.56));",
+    "   granite=mix(granite,vec3(.272,.291,.293)+detail*.65,max(toe,coving));",
+    "   granite+=.059*ledge;",
+    "   granite*=.74+.26*smoothstep(.09,.71,y);",
+    "   granite*=1.-.24*smoothstep(2.91,4.55,y);",
+    " }",
+    " photo=vec4(granite,1.);",
+    "}else if(origin.x < -7.5){",
     '  vec2 wall=vec2((tex.x+.08)/1.235,(tex.y-.14)/2.57);',
     '  vec2 edge=abs(fract(wall+.5)-.5);',
     '  vec2 frame=1.-smoothstep(vec2(.012),vec2(.019)+fwidth(wall)*.72,edge);',
@@ -216,6 +396,20 @@
     '  vec3 blue=photo.rgb*vec3(.267,.325,.466)+vec3(.02,.024,.043);',
     '  result=vec4(mix(blue+shine*glow*.56,vec3(.119,.155,.245),fog*.92),1.);return;',
     '}',
+    "if(uShadowOn>.5){",
+    " vWorld=local+eye;",
+    " vShadow=uSunVp*vec4(vWorld,1.);",
+    " float side=max(0.,dot(n,sun));",
+    " float visibility=side>.015?sunVisibility(n):0.;",
+    " vWorld+=n*.42;",
+    " float cover=streetCover();",
+    " float range=1.-smoothstep(uFullShade>.5?148.:28.,uFullShade>.5?330.:78.,length(local));",
+    " float shade=visibility*side;",
+    " vec3 sky=vec3(.80,.846,.925)*(.989+.083*n.y);",
+    " vec3 light=sky*(1.-.173*cover)+vec3(.351,.307,.227)*shade;",
+    " vec3 colour=mix(photo.rgb*lit,photo.rgb*light,range);",
+    " result=vec4(mix(colour,vec3(.823,.876,.913),fog*.92),1.);return;",
+    "}",
     'result=vec4(mix(photo.rgb*lit,vec3(.823,.876,.913),fog*.92),1.);}'
   ].join('\n');
   function makePipeline(gl){
@@ -232,6 +426,9 @@
     gl.uniform1f(gl.getUniformLocation(p,'horizon'),config.sky+60);gl.useProgram(old);
     return {p,vp:gl.getUniformLocation(p,'vp'),eye:gl.getUniformLocation(p,'eye'),
       base:gl.getUniformLocation(p,'base'),size:gl.getUniformLocation(p,'size'),
+      sunVp:gl.getUniformLocation(p,'uSunVp'),mid:gl.getUniformLocation(p,'uShadeMid'),far:gl.getUniformLocation(p,'uShadeFar'),
+      roof:gl.getUniformLocation(p,'uShadeRoof'),shadow:gl.getUniformLocation(p,'uShadow'),
+      direct:gl.getUniformLocation(p,'uShadowOn'),cascades:gl.getUniformLocation(p,'uFullShade'),
       night:gl.getUniformLocation(p,'night'),atlas:gl.getUniformLocation(p,'atlasInfo')};
   }
   const inView=(box,m,eye,pad=0)=>{
@@ -376,6 +573,7 @@
           }
         }
       }
+      this.g2Version=(this.g2Version||0)+1;
       this.dirty.add(tile);
       if(this.refreshPending)return;
       this.refreshPending=true;
@@ -439,6 +637,9 @@
             if(c.tile.hash===IslandOpenings.target)control.dataset.boreFaces=String(mesh.indices.length/3);
             stat('opening'+c.tile.hash.slice(0,7).toUpperCase(),mesh.indices.length/3);
           }
+          if(c.want<0)return;
+          c.g2Alpha=!!alpha;
+          mesh=await g2Cuts.apply(c.tile,bytes,mesh);
           if(c.want<0)return;
           const preview={bytes:bytes.slice(20+length),type:alpha?'image/webp':'image/jpeg',cols:Math.min(16,slots)};
           const bitmap=await makeImage(preview.bytes,preview.type);
@@ -577,12 +778,28 @@
       const active=gl.getParameter(gl.ACTIVE_TEXTURE),vao=gl.getParameter(gl.VERTEX_ARRAY_BINDING);
       const buffer=gl.getParameter(gl.ARRAY_BUFFER_BINDING),cull=gl.isEnabled(gl.CULL_FACE);
       gl.activeTexture(gl.TEXTURE0);const texture=gl.getParameter(gl.TEXTURE_BINDING_2D);
+      let restoreSun=false,unit1;
       let drawn=0,models=0;
       try{
         gl.useProgram(pipe.p);gl.disable(gl.CULL_FACE);
         gl.uniformMatrix4fv(pipe.vp,false,matrix);gl.uniform3fv(pipe.eye,eye);
         const night=document.documentElement.dataset.driveTime==='night';
         gl.uniform1f(pipe.night,night?1:0);
+        const shade=!night&&!renderer.orthoHeight&&renderer.shadows&&renderer.lightNear&&renderer.shadow&&!this.shadowFailed&&renderMode()!=="low";
+        const broad=shade&&renderer.detail&&renderer.shadeMid&&renderer.shadeFar&&renderer.shadeRoof;
+        gl.uniform1f(pipe.direct,shade?1:0);gl.uniform1f(pipe.cascades,broad?1:0);
+        gl.uniform1i(pipe.shadow,shade?1:0);
+        if(shade){
+          gl.activeTexture(gl.TEXTURE1);unit1=gl.getParameter(gl.TEXTURE_BINDING_2D);restoreSun=true;
+          gl.bindTexture(gl.TEXTURE_2D,renderer.shadow);gl.activeTexture(gl.TEXTURE0);
+          gl.uniformMatrix4fv(pipe.sunVp,false,renderer.lightNear);
+          if(broad){
+            gl.uniformMatrix4fv(pipe.mid,false,renderer.shadeMid.vp);
+            gl.uniformMatrix4fv(pipe.far,false,renderer.shadeFar.vp);
+            gl.uniformMatrix4fv(pipe.roof,false,renderer.shadeRoof.vp);
+          }
+        }
+        stat("surveyLight",broad?"full":shade?"near":"off");
         this.detail.frame(eye,matrix,inView,performance.now());
         for(const tile of this.blocks){
           const c=tile.parts[0];
@@ -597,6 +814,7 @@
         }
       }finally{
         gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        if(restoreSun){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,unit1);gl.activeTexture(gl.TEXTURE0)}
         gl.bindTexture(gl.TEXTURE_2D,texture);gl.activeTexture(active);
         if(cull)gl.enable(gl.CULL_FACE);gl.useProgram(renderer.program);
       }
@@ -610,9 +828,65 @@
       message(enabled?'HK 3D':'原遊戲建築');
     }
   }
+function makeCasters(gl){
+ const program=gl.createProgram(),source=[
+  vertexSource,
+  ['#version 300 es','precision highp float;',
+   'in vec2 tex;flat in vec2 origin;uniform sampler2D image;uniform vec3 atlasInfo;',
+   'void main(){',
+   'if(atlasInfo.x>0.&&origin.x>=0.){',
+   'vec2 wh=vec2(textureSize(image,0));float pitch=atlasInfo.x,c=atlasInfo.y,g=atlasInfo.z;',
+   'vec2 b=vec2(mod(origin.x,c),floor(origin.x/c))*pitch+g;',
+   'vec2 uv=(b+(pitch-2.*g)*fract(tex))/wh;',
+   'if(textureLod(image,uv,0.).a<.38)discard;',
+   '}}'].join('\n')
+ ];
+ for(let i=0;i<2;i++){
+  const h=gl.createShader(i?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);
+  gl.shaderSource(h,source[i]);gl.compileShader(h);
+  if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));
+  gl.attachShader(program,h);gl.deleteShader(h)
+ }
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ const loc=k=>gl.getUniformLocation(program,k);
+ const vp=loc('vp'),base=loc('base'),size=loc('size'),atlas=loc('atlasInfo'),image=loc('image'),warp=loc('grid[0]');
+ const coefficients=grid.flat(),origin=[0,0,0];
+ return (renderer,matrix,near,layer)=>{
+  let draws=0,triangles=0;
+  try{
+   gl.useProgram(program);gl.uniform1i(image,4);gl.activeTexture(gl.TEXTURE4);
+   gl.uniform2fv(warp,coefficients);gl.uniformMatrix4fv(vp,false,matrix);
+   for(const c of layer.active){
+    const t=c.tile;
+    if(!c.vao||!c.count||!inView(t.b,matrix,origin,.2)||!complete(t))continue;
+    const a=c.atlas;
+    gl.uniform3fv(base,t.rawBase);gl.uniform3fv(size,t.rawSize);
+    gl.uniform3f(atlas,c.g2Alpha?a.side:0,a.cols,a.gutter);
+    if(c.g2Alpha)gl.bindTexture(gl.TEXTURE_2D,c.texture);
+    gl.bindVertexArray(c.vao);
+    gl.drawElements(gl.TRIANGLES,c.count,gl[c.type],0);
+    draws++;triangles+=c.count/3
+   }
+  }finally{
+   gl.useProgram(renderer.depth);gl.bindVertexArray(null);
+   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,renderer.streetTextures[8])
+  }
+  if(near){stat('shadowTiles',draws);stat('shadowFaces',triangles)}
+  else stat('broadShadowTiles',draws);
+ }
+}
+function castSurvey(renderer,matrix,near){
+ if(!enabled||!layer||renderer.gl!==layer.gl||renderer.orthoHeight||
+   renderMode()==='low'||document.documentElement.dataset.driveTime==='night'||layer.shadowFailed)return;
+ try{
+  const draw=layer.castDepth??=makeCasters(renderer.gl);
+  draw(renderer,matrix,near,layer)
+ }catch(e){layer.shadowFailed=true;stat('shadowFallback',1);console.warn('Standard shadows retained',e)}
+}
   async function initialise(){
     if(loadStart)return;loadStart=true;
-    index=await loadIndex();
+    [index]=await Promise.all([loadIndex(),g2Cuts.load()]);
     const frontages=new Map(index.tiles.map(tile=>[tile.hash,tile]));
     IslandLandmarks.connect(key=>enabled&&frontages.has(key)&&complete(frontages.get(key)));
     const original=window.buildDistrictTile,update=DistrictWorld.prototype.update;
@@ -696,6 +970,8 @@
       if(!worldState.has(this)||worldState.get(this)!==enabled){
         worldState.set(this,enabled);refresh(this);force=true;
       }
+      renderer.g2Pass=castSurvey;
+      renderer.g2Version=enabled?(layer?.g2Version||0)+1:0;
       const result=update.call(this,renderer,position,force,...rest);
       if(enabled)for(const entry of this.cache.values()){
         if(!entry.plots?.dirty)continue;
