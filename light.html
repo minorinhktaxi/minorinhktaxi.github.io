@@ -1082,6 +1082,54 @@ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(68px
   <button id="modeMap"><svg viewBox="0 0 28 28"><path d="M2.5 7l8-3.5 7 3.5 8-3.5V21l-8 3.5-7-3.5-8 3.5zM10.5 3.5V21m7-14v17.5"/></svg><span>自由駕駛<small>喺港島地圖揀起點同方向</small></span></button>
  </div>
 </div>
+<!-- cab:start --><dialog id="cabSettings" aria-labelledby="cabTitle">
+  <div class="cab-head">
+    <h2 id="cabTitle">駕駛設定</h2>
+    <div class="cab-options" role="group" aria-label="日夜">
+      <button data-choice="time" value="day">日間</button><button data-choice="time" value="night">夜晚</button>
+    </div>
+    <button type="button" id="cabDone" class="yellow" autofocus>完成</button>
+  </div>
+  <div class="cab-body">
+    <div>
+      <div class="cab-options" role="group" aria-label="轉向方式">
+        <button data-choice="steering" value="slider">滑桿</button>
+        <button data-choice="steering" value="wheel">軚盤</button>
+        <button data-choice="steering" value="tilt" id="tiltMode">傾斜</button>
+      </div>
+      <p id="steerHelp" role="status"></p>
+      <button id="calibrateTilt" hidden>重新校正</button>
+      <label for="cabGain">轉向靈敏度 <output id="gainValue" for="cabGain"></output></label>
+      <input id="cabGain" type="range" min="50" max="150" step="5">
+      <div class="cab-range"><span>穩定</span><span>靈敏</span></div>
+    </div>
+    <div class="cab-rows">
+      <div><span>轉向位置</span><div class="cab-options" role="group" aria-label="轉向位置">
+        <button data-choice="side" value="left">左手</button><button data-choice="side" value="right">右手</button>
+      </div></div>
+      <div><span>鏡頭自動回正</span><div class="cab-options" role="group" aria-label="鏡頭自動回正">
+        <button data-choice="center" value="yes">開</button><button data-choice="center" value="no">關</button>
+      </div></div>
+      <div><span>路面導航箭嘴</span><div class="cab-options" role="group" aria-label="路面導航箭嘴">
+        <button data-choice="path" value="smart">自動</button><button data-choice="path" value="off">關</button>
+      </div></div>
+      <small>導航只提示路線。轉線前請睇路牌同地線。</small>
+    </div>
+  </div>
+  <div class="cab-station">
+    <button type="button" id="cabRadio" aria-pressed="false">開收音機</button>
+    <div><b>港島電台</b><span role="status" id="radioTrack">Harbour Lights</span></div>
+    <input type="range" id="radioLevel" min="0" max="100" value="32" step="1" aria-label="收音機音量">
+  </div>
+  <div id="cabController" hidden>
+    <label for="padDevice">外置控制器</label>
+    <select id="padDevice"></select>
+    <p id="padHint" role="status"></p>
+    <button type="button" id="padBind" class="yellow">校正軚盤</button>
+    <button type="button" id="padClear">停用</button>
+  </div>
+</dialog>
+<!-- cab:end -->
 <dialog id="leaveTrip">
  <form method="dialog" class="panel">
   <h2>結束今程？</h2>
@@ -1101,11 +1149,19 @@ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(68px
  </div></div>
  <div class="tiny">停定後揀 R 倒車，再踩右邊踏板 <button id="rights">資料來源</button></div></div>
  <div id="dash" hidden><div id="top"><div id="street"><span id="roadLamp" hidden></span><div id="name">海底隧道</div></div>
- <div class="row" id="driveTools">
+ <div class="row" id="driveTools"><button id="navGoal" class="icon" aria-label="揀目的地">導航</button>
  <button class="icon" id="cam" aria-label="轉視角"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
  <button class="icon" id="hold" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:4"/></svg></button></div></div>
  <div id="warn" role="status" hidden></div>
- <div id="foot"><button id="wheel" aria-label="左右轉向，可左右拉動"><svg class="lever" viewBox="0 0 120 48" aria-hidden="true"><path d="M27 14 17 24l10 10M93 14l10 10-10 10"/></svg><i id="needle"></i></button>
+ <div id="foot"><button id="wheel" aria-label="左右轉向，可左右拉動"><!-- rim:start --><svg class="steer-rim" viewBox="0 0 120 120" aria-hidden="true">
+ <circle cx="60" cy="60" r="53" stroke="#0a131e" stroke-width="13" fill="#0c1a23" fill-opacity=".46"/>
+ <circle cx="60" cy="60" r="53" stroke="#9aacb5" stroke-width="2" fill="none"/>
+ <path fill="#263b49" stroke="#b7c5cb" stroke-width="1.5" d="M9 47 Q27 51 44 46 Q60 40 76 46 Q93 51 111 47 L110 62 L85 68 Q72 71 68 111 L52 111 Q48 71 35 68 L10 62Z"/>
+ <path d="M15 54 33 57M87 57 105 54M60 84 60 104" stroke="#97a9b1" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="60" cy="60" r="20" fill="#11232e" stroke="#61747e" stroke-width="1.7"/>
+ <path d="M51 58h18l-3-6H54l-3 6Zm0 0-2 3v5h22v-5l-2-3M53 63h2m10 0h2m-9-14h4" stroke="#ffda54" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M55 7h10" stroke="#ffda54" stroke-width="9" stroke-linecap="round"/>
+</svg><!-- rim:end --><svg class="lever" viewBox="0 0 120 48" aria-hidden="true"><path d="M27 14 17 24l10 10M93 14l10 10-10 10"/></svg><i id="needle"></i></button>
  <div><div id="gearRow"><div class="speedbox"><b id="kph">0</b><small>km/h</small></div><div id="mode" role="group" aria-label="停定後揀波，鍵盤撳 R 切換">
   <button id="gearD" aria-pressed="true"><b>D</b> 前進</button>
   <button id="gearR" aria-pressed="false"><b>R</b> 倒車</button>
@@ -1114,11 +1170,12 @@ body.taxi-phone.taxi-on.taxi-dash #taxiRadar:not([hidden]){--diameter:clamp(68px
  <div class="mbSheet" id="holdMenu" hidden><div class="panel"><div class="fsHeading"><h2 id="pausedTitle">暫停</h2><p id="pauseStreet" class="tiny"></p><button type="button" data-screen>全螢幕</button></div>
  
  <div class="row"><button class="yellow" id="cont">繼續揸</button><button id="showModes">切換模式</button></div>
- <div class="row"><button id="pauseMap">地圖揀位</button><button id="webGarage">車房 · 改車牌</button></div>
- <div class="row"><button id="pick">揀隧道</button><button id="phoneDispatch" hidden>附近接單</button><button id="tryAgain">重新起步</button></div>
+ <div class="row"><button id="freeRoute">揀目的地</button><button id="pauseMap">地圖揀位</button><button id="webGarage">車房 · 改車牌</button></div>
+ <div class="row"><button id="pick">揀隧道</button><button id="phoneDispatch" hidden>附近接單</button><button id="unStuck">返回路面</button><button id="tryAgain">重新起步</button></div>
+ <div class="row" id="practiceRow" hidden><button id="savePoint">記低練習點</button><button id="retryPoint" disabled>返回練習點</button></div>
  <div id="driveQuality" role="group" aria-label="畫質">
  <span>畫質</span><button data-quality="eco">流暢</button><button data-quality="auto">自動</button><button data-quality="high">高清</button></div>
- <div class="row"><button id="noise">開聲</button><button id="feedback">回報位置</button></div>
+ <div class="row"><button id="openCab" aria-haspopup="dialog">駕駛設定</button><button id="noise">開聲</button><button id="feedback">回報位置</button></div>
  </div></div>
  <div class="mbSheet" id="reportSheet" hidden>
  <div class="panel">
@@ -1434,6 +1491,11 @@ body.taxi-phone #tdSteps button b,body.taxi-phone #tdSteps button svg{color:#fff
 <div class="eyebrow">HONG KONG ISLAND &nbsp;/&nbsp; v0.17.0</div><h2>Map sources</h2>
 <div class="status-box" id="dataWarning">An experimental reconstruction of Hong Kong Island and Ap Lei Chau. Street geometry comes from surveys. Facades, lane connections, bridge clearances and signal phases can differ from the real street.</div>
 <div class="data-row"><span>Road centre lines</span><strong id="importStatus"></strong></div>
+<h3>港島街景及道路</h3>
+<p>香港特別行政區政府地政總署的三維地圖、建築及地形資料來自<a href="https://portal.csdi.gov.hk/" target="_blank" rel="noopener noreferrer">空間數據共享平台（CSDI）</a>。道路及交通設施資料由運輸署、路政署等透過<a href="https://data.gov.hk/tc/" target="_blank" rel="noopener noreferrer">資料一線通</a>及 CSDI 提供。政府及相關機構擁有資料及所有複本的知識產權。</p>
+<p>來源圖幅的修訂日期與拍攝日期有別，個別外牆影像的拍攝日期未能確定。遊戲另行重建了部分立面、標誌及道路接合處，未必反映現況。</p>
+<p><a href="https://portal.csdi.gov.hk/csdi-webpage/doc/TNC" target="_blank" rel="noopener noreferrer">Common Spatial Data Infrastructure (CSDI) Portal · 使用條款</a>　<a href="https://data.gov.hk/tc/terms-and-conditions" target="_blank" rel="noopener noreferrer">資料一線通使用條款</a></p>
+<p id="landmarkCredits">地標位置及部分住宅配色參考香港特別行政區政府地政總署的<a href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-landsd-building" target="_blank" rel="noopener noreferrer">建築物資料</a>及 CSDI 三維地圖。城市花園樓座另經<a href="https://portal.csdi.gov.hk/csdi-webpage/apidoc/LocationSearchAPI" target="_blank" rel="noopener noreferrer">地理位置搜尋</a>核對。地標標示鄰近位置，並無指定入口或上落客位置。</p>
 <h3>Roads and buildings</h3>
 <p>Source data from the Government of the Hong Kong Special Administrative Region via the <a href="https://portal.csdi.gov.hk/" target="_blank" rel="noopener noreferrer">CSDI Portal</a> and DATA.GOV.HK. The Government and the respective organisations retain copyright and all other intellectual property rights in their data.</p>
 <p>Transport Department <a href="https://data.gov.hk/en-data/dataset/hk-td-tis_15-road-network-v2" target="_blank" rel="noopener noreferrer">Road Network</a> and <a href="https://data.gov.hk/en-data/dataset/hk-td-tis_16-traffic-aids-drawings-v2" target="_blank" rel="noopener noreferrer">Traffic Aids Drawings</a>, second generation, and traffic cameras. The <a href="https://www.td.gov.hk/en/publications_and_press_releases/publications/tpdm/index.html" target="_blank" rel="noopener noreferrer">Transport Planning and Design Manual</a> informs sign and marking design. Locations use separate survey data.</p>
@@ -1664,7 +1726,13 @@ https://assets.publishing.service.gov.uk/media/5eb2bdf186650c279a4c1ca8/traffic-
 
 
 
-<script defer src="./assets/b03f60c6d1242ac0.js"></script>
+<script defer src="./streets/sections.js?v=180e32bdcb9e"></script>
+<script defer src="./streets/canal.js?v=e31032eac4ac"></script>
+<script defer src="./streets/roads.js?v=5422b23eae28d412"></script>
+<script defer src="./streets/places.js?v=8d812c81d8e7"></script>
+<script defer src="./streets/landmarks.js?v=0b537b355e4b"></script>
+<link rel="stylesheet" href="./contrib/player-feedback/cab.css?v=3b8df19d3bb3dc99">
+<script defer src="./assets/player-drive.js?v=c0871e3ea88f9e50"></script>
 <style>
 #screenTip{border-radius:12px;background:#0f1c26;border-color:#ffffff24}
 #screenTip b{color:#fff;font-weight:700}
